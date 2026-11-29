@@ -40,10 +40,14 @@ function ensureColumnHeaders(ss) {
   }
 
   const shUas = getOrCreateSheet(ss, "Nilai_UAS", [
-    "Timestamp", "Email", "Jenjang", "Tingkat", "Semester", "Jenis Ujian", "Skor", "Benar", "Total Soal", "XP"
+    "Timestamp", "Email", "Jenjang", "Tingkat", "Semester", "Mata Pelajaran", "Jenis Ujian", "Skor", "Benar", "Total Soal", "XP"
   ]);
-  if (shUas.getRange(1, 10).getValue() !== "XP") {
-    shUas.getRange(1, 10).setValue("XP").setFontWeight("bold");
+  if (shUas.getRange(1, 6).getValue() !== "Mata Pelajaran") {
+    shUas.insertColumnAfter(5);
+    shUas.getRange(1, 6).setValue("Mata Pelajaran").setFontWeight("bold");
+  }
+  if (shUas.getRange(1, 11).getValue() !== "XP") {
+    shUas.getRange(1, 11).setValue("XP").setFontWeight("bold");
   }
 
   return { shUsers, shIpk, shUas };
@@ -78,10 +82,10 @@ function recomputeUserXp(shUsers, shIpk, shUas, email) {
   const uasRows = shUas.getDataRange().getValues();
   for (let i = 1; i < uasRows.length; i++) {
     if (String(uasRows[i][1]).toLowerCase().trim() === target) {
-      let rowXp = Number(uasRows[i][9]);
-      if (isNaN(rowXp) || uasRows[i][9] === "") {
-        rowXp = calcUasXp(uasRows[i][6]);
-        shUas.getRange(i + 1, 10).setValue(rowXp);
+      let rowXp = Number(uasRows[i][10]);
+      if (isNaN(rowXp) || uasRows[i][10] === "") {
+        rowXp = calcUasXp(uasRows[i][7]);
+        shUas.getRange(i + 1, 11).setValue(rowXp);
       }
       totalXp += rowXp;
     }
@@ -133,7 +137,7 @@ function getStudentRecordsAndLeaderboard(shUsers, shIpk, shUas, email) {
   const uasList = [];
   for (let i = 1; i < uasRows.length; i++) {
     const em = String(uasRows[i][1]).toLowerCase().trim();
-    const xpVal = Number(uasRows[i][9]) || calcUasXp(uasRows[i][6]);
+    const xpVal = Number(uasRows[i][10]) || calcUasXp(uasRows[i][7]);
     xpMap[em] = (xpMap[em] || 0) + xpVal;
     if (em === target) {
       uasList.push({
@@ -141,10 +145,11 @@ function getStudentRecordsAndLeaderboard(shUsers, shIpk, shUas, email) {
         jenjang: uasRows[i][2],
         tingkat: uasRows[i][3],
         semester: uasRows[i][4],
-        jenis_ujian: uasRows[i][5],
-        skor: Number(uasRows[i][6]) || 0,
-        benar: Number(uasRows[i][7]) || 0,
-        total: Number(uasRows[i][8]) || 0,
+        mapel: uasRows[i][5] || "Umum",
+        jenis_ujian: uasRows[i][6],
+        skor: Number(uasRows[i][7]) || 0,
+        benar: Number(uasRows[i][8]) || 0,
+        total: Number(uasRows[i][9]) || 0,
         xp: xpVal
       });
     }
@@ -268,6 +273,7 @@ function doPost(e) {
     if (action === "save_uas") {
       const d = body.data || {};
       const emailLow = String(d.email || "").toLowerCase().trim();
+      const mapelVal = String(d.mapel || "Umum");
       const xpVal = calcUasXp(d.skor);
       const rows = shUas.getDataRange().getValues();
       let updatedRow = -1;
@@ -277,14 +283,15 @@ function doPost(e) {
           String(rows[i][2]) === String(d.jenjang) &&
           String(rows[i][3]) === String(d.tingkat) &&
           String(rows[i][4]) === String(d.semester) &&
-          String(rows[i][5]) === String(d.jenis_ujian)
+          String(rows[i][5]) === mapelVal &&
+          String(rows[i][6]) === String(d.jenis_ujian)
         ) {
           updatedRow = i + 1;
           break;
         }
       }
       const rowData = [
-        now, d.email, d.jenjang, d.tingkat, d.semester, d.jenis_ujian, d.skor, d.benar, d.total, xpVal
+        now, d.email, d.jenjang, d.tingkat, d.semester, mapelVal, d.jenis_ujian, d.skor, d.benar, d.total, xpVal
       ];
       if (updatedRow > 0) {
         shUas.getRange(updatedRow, 1, 1, rowData.length).setValues([rowData]);

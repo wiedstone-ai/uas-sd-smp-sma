@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seni dan Budaya — SD Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --text: #162235;
+      --muted: #5a6a85;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --border: #d8e1ee;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-inner h1 { margin: 0; font-size: 1.28rem; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .user-stats-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .stat-chip.xp { background: #f59e0b; color: #1e293b; border-color: #fbbf24; }
+    .stat-chip.rank { background: #10b981; color: #ffffff; border-color: #34d399; }
+    .sem-switch {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .sem-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .sem-btn.active { background: #fff; color: #1e3a8a; }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .container-single {
+      max-width: 1080px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mapel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .mapel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mapel-card h3 { margin: 4px 0 6px; font-size: 1.08rem; color: #1e3a8a; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .ipk-header { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .pill.accent { background: var(--accent-soft); color: var(--accent); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .materi-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .materi-grid { grid-template-columns: 1fr; } }
+    .illus-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .illus-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .illus-caption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .authentic-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .authentic-src { font-size: 0.78rem; color: #92400e; margin-top: 6px; font-style: italic; }
+    .key-points {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .key-points ul { margin: 6px 0 0; padding-left: 18px; }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .opt-row.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-row.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .pgk-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .pgk-table th, .pgk-table td { border: 1px solid var(--border); padding: 8px; font-size: 0.88rem; }
+    .pgk-table th { background: var(--surface-2); text-align: left; }
+    .pgk-table td.center { text-align: center; width: 64px; }
+    .explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--ok);
+      font-size: 0.88rem;
+    }
+    .explain.bad { background: #fef2f2; border-left-color: var(--danger); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .sim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .timer {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .nav-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-dot.current { background: var(--primary); color: #fff; }
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; }
+    .form-group input, .form-group select { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.94rem; }
+    .err-msg { background: var(--danger-soft); color: var(--danger); padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 10px; }
+    .rapor-table { width: 100%; border-collapse: collapse; margin-top: 10px; display: block; overflow-x: auto; }
+    .rapor-table th, .rapor-table td { border: 1px solid var(--border); padding: 8px 10px; font-size: 0.86rem; }
+    .rapor-table th { background: var(--surface-2); text-align: left; }
+    .ipk-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <h2 style="margin:0 0 4px; color:#1e3a8a;">Seni dan Budaya (SD Kelas 5)</h2>
+      <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">Silakan Sign Up (daftar) atau Sign In (masuk) untuk mengakses materi, latihan IPK, dan simulasi UAS.</p>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button id="btnModeReg" class="tab-btn active" style="flex:1;" onclick="switchAuthMode('reg')">Sign Up (Daftar)</button>
+        <button id="btnModeLogin" class="tab-btn" style="flex:1;" onclick="switchAuthMode('login')">Sign In (Masuk)</button>
+      </div>
+      <div id="authErr" class="err-msg hidden"></div>
+
+      <form id="regForm" onsubmit="handleRegister(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jenjang</label>
+            <select id="regJenjang" required onchange="syncTingkatOptions()">
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tingkat (Kelas 1–12)</label>
+            <select id="regTingkat" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email (sebagai Username)</label>
+          <input type="email" id="regEmail" placeholder="contoh: siswa@sekolah.sch.id" required />
+        </div>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="regNama" placeholder="Nama lengkap sesuai absen" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tanggal Lahir</label>
+            <input type="date" id="regTgl" required />
+          </div>
+          <div class="form-group">
+            <label>Password (8–12 karakter)</label>
+            <input type="password" id="regPass" minlength="8" maxlength="12" placeholder="8-12 karakter bebas" required />
+          </div>
+        </div>
+        <button id="btnRegSubmit" type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Sign Up &amp; Daftar ke Google Sheet</button>
+      </form>
+
+      <form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email (Username)</label>
+          <input type="email" id="logEmail" required />
+        </div>
+        <div class="form-group">
+          <label>Password (8–12 karakter)</label>
+          <input type="password" id="logPass" minlength="8" maxlength="12" required />
+        </div>
+        <button id="btnLoginSubmit" type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Sign In ke Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appScreen" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>Seni dan Budaya (SD Kelas 5)</h1>
+          <div class="user-stats-bar">
+            <span id="headerNameChip" class="stat-chip">👤 Siswa</span>
+            <span id="headerXpChip" class="stat-chip xp">⚡ 0 XP</span>
+            <span id="headerRankChip" class="stat-chip rank">🏆 Peringkat -</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="sem-switch">
+            <button class="sem-btn active" onclick="setSemester(1)">Semester 1</button>
+            <button class="sem-btn" onclick="setSemester(2)">Semester 2</button>
+          </div>
+          <a class="btn-ghost" href="./kelas-5.html">&larr; Daftar Mapel</a>
+          <a class="btn-ghost" href="./capaian.html">Capaian &amp; Leaderboard</a>
+          <button class="btn-ghost" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-single">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setTab('materi')">1. Materi Pelajaran</button>
+        <button class="tab-btn" onclick="setTab('latihan_ipk')">2. Latihan per IPK (10 Soal)</button>
+        <button class="tab-btn" onclick="setTab('latihan_uas')">3. Latihan UAS (30 Soal)</button>
+        <button class="tab-btn" onclick="setTab('sim1')">4. Simulasi UAS 1</button>
+        <button class="tab-btn" onclick="setTab('sim2')">5. Simulasi UAS 2</button>
+        <button class="tab-btn" onclick="setTab('rapor')">6. Capaian &amp; Leaderboard</button>
+      </div>
+      <div id="contentArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      defaultJenjang: "SD",
+      defaultTingkat: 5,
+      mapelName: "Seni dan Budaya",
+      uasQuota: {"pg": 15, "pgk": 9, "mcma": 6},
+      gasEndpointB64: "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5cUhjNUdGaHRiUXhNWFJCYkJTYnZ3OGhFRmFoNTFHSHNyS2xmc1o1TFFIczQ4YmhsaGlZNURGSUVUNExVSm1wN2cvZXhlYw=="
+    };
+    const DATA = {"items": [{"sem": 1, "mapel": "Seni dan Budaya", "kode_ipk": "SB.C.1.a", "topik": "Ragam Hias Nusantara & Sketsa Karya", "tp": "Menganalisis ragam hias Nusantara dan merancang konsep karya pribadi.", "ipk": "Menjelaskan makna motif seni daerah dan membuat sketsa rancangan karya.", "materi_html": "<p>Ragam hias Nusantara terinspirasi dari bentuk flora, fauna, geometris, dan figuratif yang dipadukan dengan nilai budaya setempat.</p>", "poin": ["Motif flora (tumbuhan) dan fauna banyak dijumpai pada batik dan ukiran kayu."], "svg": "", "soal": [{"type": "pg", "tanya": "Ragam hias yang mengambil inspirasi dari bentuk daun, bunga, dan sulur disebut motif ...", "opsi": ["Geometris", "Figuratif", "Flora (vegetal)", "Fauna"], "benar": 2, "bahas": "Motif flora/vegetal berasal dari bentuk-bentuk tumbuhan.", "svg": ""}, {"type": "pg", "tanya": "Tangga nada diatonis mayor memiliki ciri suasana lagu yang umumnya terdengar ...", "opsi": ["Mencekam", "Riang gembira dan bersemangat", "Sedih dan lambat", "Sunyi dan murung"], "benar": 1, "bahas": "Tangga nada mayor (seperti Halo-Halo Bandung, Maju Tak Gentar) bersifat riang dan bersemangat.", "svg": ""}, {"type": "pg", "tanya": "Susunan pola lantai tari yang membentuk garis melengkung seperti lingkaran memberikan kesan ...", "opsi": ["Tegang dan penuh konflik", "Kaku dan terpisah", "Lurus memanjang", "Dinamis, lembut, dan akrab/menyatu"], "benar": 3, "bahas": "Pola lantai lengkung/lingkaran memberi kesan lembut dan kebersamaan.", "svg": ""}, {"type": "pg", "tanya": "Motif ragam hias yang tersusun dari unsur bangun datar seperti segitiga, lingkaran, dan garis berulang disebut motif ...", "opsi": ["Geometris", "Figuratif", "Fauna", "Flora"], "benar": 0, "bahas": "Motif geometris memadukan bentuk bangun datar dan garis berpola teratur.", "svg": ""}, {"type": "pg", "tanya": "Alat yang digunakan untuk menggambar sketsa awal motif batik sebelum diwarnai adalah ...", "opsi": ["Gergaji", "Palu", "Obeng", "Pensil"], "benar": 3, "bahas": "Sketsa awal dirancang dengan pensil agar mudah diperbaiki sebelum ditebalkan.", "svg": ""}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah tentang ragam hias Nusantara:", "pernyataan": ["Motif figuratif meniru bentuk manusia yang digayakan.", "Motif fauna dapat mengambil bentuk burung cenderawasih, kupu-kupu, atau gajah.", "Ragam hias hanya boleh digambar di atas kain sutra putih saja."], "kunci": [true, true, false], "bahas": "Ragam hias dapat diterapkan pada kain, kayu, gerabah, kertas, maupun dinding.", "svg": ""}, {"type": "pgk", "tanya": "Periksa pengetahuan seni musik berikut:", "pernyataan": ["Lagu 'Syukur' dan 'Mengheningkan Cipta' menggunakan tangga nada minor yang khidmat.", "Interval nada adalah jenis cat yang dipakai melukis.", "Alat musik melodis dapat memainkan rangkaian nada lagu, seperti pianika dan rekorder."], "kunci": [true, false, true], "bahas": "Interval nada adalah jarak ketinggian antara satu nada dan nada lainnya.", "svg": ""}, {"type": "pgk", "tanya": "Evaluasilah properti dan pola lantai tari Nusantara:", "pernyataan": ["Pola lantai membantu penari mengatur posisi agar tidak bertabrakan dan tampak indah.", "Properti tari adalah perlengkapan yang dipakai penari di panggung, seperti selendang atau kipas.", "Semua tarian daerah di Indonesia hanya boleh ditarikan oleh satu orang penari."], "kunci": [true, true, false], "bahas": "Tari daerah ada yang berbentuk tari tunggal, berpasangan, maupun berkelompok.", "svg": ""}, {"type": "mcma", "tanya": "Pilihlah DUA contoh alat musik melodis yang sering dimainkan siswa SD:", "opsi": ["Rekorder (seruling)", "Kendang", "Triangle", "Pianika"], "kunci": [0, 3], "bahas": "Pianika dan rekorder memiliki nada-nada melodi (do-re-mi-fa-sol-la-si).", "svg": ""}, {"type": "mcma", "tanya": "Pilihlah DUA langkah awal sebelum mewarnai gambar ragam hias Nusantara:", "opsi": ["Langsung menumpahkan cat ke seluruh kertas tanpa pola", "Membuat sketsa pola tipis menggunakan pensil", "Menentukan tema motif (flora, fauna, atau geometris)", "Merobek bagian tengah kertas"], "kunci": [1, 2], "bahas": "Menentukan motif dan membuat sketsa tipis membuat hasil gambar lebih rapi dan proporsional.", "svg": ""}]}, {"sem": 2, "mapel": "Seni dan Budaya", "kode_ipk": "SB.C.2.a", "topik": "Pameran Kelas & Apresiasi Karya", "tp": "Menyelenggarakan pameran kelas atau pertunjukan seni berbasis budaya.", "ipk": "Mempresentasikan karya seni pribadi dalam pameran kelas dan memberi apresiasi.", "materi_html": "<p>Pameran kelas melatih siswa menata karya secara estetis, menjelaskan makna karya kepada pengunjung, serta memberikan umpan balik yang santun kepada teman.</p>", "poin": ["Apresiasi seni yang baik bersifat objektif, santun, dan membangun."], "svg": "", "soal": [{"type": "pg", "tanya": "Sikap yang tepat saat memberikan apresiasi terhadap karya seni teman adalah ...", "opsi": ["Memuji kelebihan dan memberi saran dengan bahasa santun", "Tidak mau melihat", "Mengejek kekurangannya", "Merusak karyanya"], "benar": 0, "bahas": "Apresiasi konstruktif menghargai usaha teman sekaligus memberi masukan santun.", "svg": ""}, {"type": "pg", "tanya": "Tujuan utama diselenggarakannya pameran karya seni rupa di kelas adalah ...", "opsi": ["Membuang karya yang sudah selesai", "Membanding-bandingkan kekayaan siswa", "Menggantikan seluruh pelajaran lain", "Menampilkan hasil kreativitas siswa dan melatih apresiasi seni"], "benar": 3, "bahas": "Pameran menjadi wadah apresiasi karya dan melatih kepercayaan diri siswa.", "svg": ""}, {"type": "pg", "tanya": "Dalam pameran karya seni rupa kelas, kartu kecil berisi nama pembuat, judul karya, media, dan tahun pembuatan disebut ...", "opsi": ["Rapor siswa", "Tiket parkir", "Katalog / label karya", "Brosur makanan"], "benar": 2, "bahas": "Label karya memudahkan pengunjung memahami informasi tiap karya yang dipamerkan.", "svg": ""}, {"type": "pg", "tanya": "Saat menjadi pemandu (penjaga stand) pameran kelas, hal yang dilakukan ketika ada pengunjung bertanya tentang karyamu adalah ...", "opsi": ["Menyuruh pengunjung pergi", "Menyembunyikan karyanya", "Diam sambil membelakangi pengunjung", "Menjelaskan ide, bahan, dan proses pembuatan karya dengan ramah"], "benar": 3, "bahas": "Menjelaskan proses kreatif melatih kemampuan komunikasi dan tanggung jawab atas karya.", "svg": ""}, {"type": "pg", "tanya": "Penataan karya 3 dimensi (seperti patung tanah liat atau kriya botol daur ulang) di ruang pameran sebaiknya diletakkan di atas ...", "opsi": ["Atas tempat sampah", "Lantai tempat orang berjalan lalu-lalang", "Belakang lemari tertutup", "Meja pamer atau penyangga (sketsel/pedestal) yang stabil dan mudah dilihat"], "benar": 3, "bahas": "Karya 3 dimensi perlu meja atau pedestal stabil agar aman dan dapat dilihat dari berbagai sisi.", "svg": ""}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah mengenai persiapan pameran seni kelas:", "pernyataan": ["Bekerja sama dalam kepanitiaan membuat penataan pameran lebih rapi dan cepat.", "Karya seni teman yang tidak kita sukai boleh dicoret-coret saat pameran.", "Pencahayaan ruangan yang baik membantu karya terlihat jelas oleh pengunjung."], "kunci": [true, false, true], "bahas": "Setiap karya pameran wajib dijaga keutuhannya dan dihormati.", "svg": ""}, {"type": "pgk", "tanya": "Periksa langkah melakukan presentasi karya seni:", "pernyataan": ["Berbicara terlalu pelan sambil menunduk sepanjang presentasi.", "Menyebutkan judul karya dan inspirasi budaya di baliknya.", "Menjelaskan bahan dan teknik yang digunakan."], "kunci": [false, true, true], "bahas": "Presentasi yang baik dilakukan dengan suara jelas, percaya diri, dan kontak mata ramah.", "svg": ""}, {"type": "pgk", "tanya": "Evaluasilah sikap apresiator (pengunjung) pameran seni yang baik:", "pernyataan": ["Membaca informasi karya dengan tertib tanpa menyentuh karya yang dilarang disentuh.", "Berlari-lari di antara meja pameran.", "Menuliskan kesan dan pesan yang membangun di buku tamu."], "kunci": [true, false, true], "bahas": "Berlari di ruang pameran berisiko menyenggol dan merusak karya.", "svg": ""}, {"type": "mcma", "tanya": "Pilihlah DUA hal yang perlu dicantumkan pada label identitas karya pameran:", "opsi": ["Judul karya dan nama pembuat", "Nomor PIN ATM orang tua", "Bahan/media dan teknik pembuatan", "Nilai uang saku harian"], "kunci": [0, 2], "bahas": "Label karya mencantumkan judul, pembuat, media, ukuran, dan tahun pembuatan.", "svg": ""}, {"type": "mcma", "tanya": "Pilihlah DUA manfaat menyelenggarakan pameran karya seni di sekolah:", "opsi": ["Menumbuhkan rasa saling menghargai terhadap karya orang lain", "Melatih kerja sama, tanggung jawab, dan kreativitas siswa", "Membuat kelas menjadi berantakan permanen", "Menghilangkan semangat berkarya"], "kunci": [0, 1], "bahas": "Pameran menumbuhkan kreativitas, kolaborasi, dan budaya apresiasi.", "svg": ""}]}]};
+
+    let state = {
+      user: null,
+      semester: 1,
+      selectedIpk: null,
+      tab: 'materi',
+      ipkDraft: {},
+      ipkChecked: {},
+      ipkMastery: {},
+      uasDraft: {},
+      uasChecked: {},
+      uasPackages: {},
+      uasScores: {},
+      myXp: 0,
+      myRank: null,
+      totalStudents: 0,
+      leaderboard: [],
+      sim: {
+        activeMode: null,
+        running: false,
+        submitted: false,
+        draft: {},
+        idx: 0,
+        secLeft: 2400,
+        timerId: null
+      }
+    };
+
+
+    function getGasUrl() {
+      const saved = localStorage.getItem('portal_gas_url');
+      if (saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA') && !saved.includes('AKfycbxQvx5YxJqdTQwJ8_3zkXhI4ZC_xxnrs7AEoUtC5x-LzC93dS-2Y8XuBa-U1l6PzXQpFQ')) return saved;
+      return atob(CONFIG.gasEndpointB64);
+    }
+
+    async function syncToSheets(action, payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...payload })
+        });
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById('authErr').classList.add('hidden');
+      document.getElementById('btnModeReg').classList.toggle('active', mode === 'reg');
+      document.getElementById('btnModeLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('regForm').classList.toggle('hidden', mode !== 'reg');
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+    }
+
+    function syncTingkatOptions() {
+      const sel = document.getElementById('regTingkat');
+      let opts = '';
+      for (let i = 1; i <= 12; i++) {
+        opts += `<option value="${i}" ${i === CONFIG.defaultTingkat ? 'selected' : ''}>Kelas ${i}</option>`;
+      }
+      sel.innerHTML = opts;
+    }
+
+    function showAuthErr(msg) {
+      const el = document.getElementById('authErr');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function saveLocalProgress() {
+      if (!state.user) return;
+      const key = 'portal_prog_' + state.user.email.toLowerCase();
+      localStorage.setItem(key, JSON.stringify({
+        ipkChecked: state.ipkChecked,
+        ipkDraft: state.ipkDraft,
+        ipkMastery: state.ipkMastery,
+        uasScores: state.uasScores
+      }));
+    }
+
+    function loadLocalProgress(email) {
+      const raw = localStorage.getItem('portal_prog_' + email.toLowerCase());
+      if (raw) {
+        const p = JSON.parse(raw);
+        state.ipkChecked = p.ipkChecked || {};
+        state.ipkDraft = p.ipkDraft || {};
+        state.ipkMastery = p.ipkMastery || {};
+        state.uasScores = p.uasScores || {};
+      }
+    }
+
+    function calcLocalXp() {
+      let xp = 0;
+      Object.values(state.ipkMastery).forEach(m => {
+        if (m && m.done === m.total) {
+          xp += (Number(m.pct) || 0) + (m.status === 'Dikuasai' ? 50 : 0);
+        }
+      });
+      Object.values(state.uasScores).forEach(u => {
+        if (u) xp += (Number(u.score) || 0) * 2;
+      });
+      return xp;
+    }
+
+    function updateHeaderBadge() {
+      if (!state.user) return;
+      const u = state.user;
+      const xp = state.myXp || calcLocalXp();
+      document.getElementById('headerNameChip').textContent = `👤 ${u.nama} (${u.jenjang} Kls ${u.tingkat})`;
+      document.getElementById('headerXpChip').textContent = `⚡ ${xp} XP`;
+      document.getElementById('headerRankChip').textContent = state.myRank
+        ? `🏆 Peringkat #${state.myRank} / ${state.totalStudents}`
+        : '🏆 Peringkat -';
+    }
+
+    function applyRemoteDashboard(res) {
+      if (!res || res.status !== 'ok') return;
+      if (Array.isArray(res.ipkList)) {
+        res.ipkList.forEach(r => {
+          if (String(r.jenjang) === CONFIG.defaultJenjang && Number(r.tingkat) === CONFIG.defaultTingkat) {
+            state.ipkMastery[r.kode_ipk] = {
+              done: 10, total: 10, correct: Math.round((r.skor || 0) / 10),
+              pct: r.skor, status: r.status, mapel: r.mapel, sem: Number(r.semester), xp: r.xp
+            };
+          }
+        });
+      }
+      if (Array.isArray(res.uasList)) {
+        res.uasList.forEach(r => {
+          if (String(r.jenjang) === CONFIG.defaultJenjang && Number(r.tingkat) === CONFIG.defaultTingkat) {
+            const mKey = r.mapel || 'Umum';
+            state.uasScores[`${r.semester}_${mKey}_${r.jenis_ujian}`] = { score: r.skor, benar: r.benar, total: r.total, xp: r.xp };
+          }
+        });
+      }
+      if (res.myXp !== undefined) state.myXp = res.myXp;
+      if (res.totalXp !== undefined) state.myXp = res.totalXp;
+      if (res.myRank !== undefined) state.myRank = res.myRank;
+      if (res.totalStudents !== undefined) state.totalStudents = res.totalStudents;
+      if (Array.isArray(res.leaderboard)) state.leaderboard = res.leaderboard;
+      saveLocalProgress();
+      updateHeaderBadge();
+    }
+
+    async function refreshDashboardFromSheets() {
+      if (!state.user) return;
+      const res = await syncToSheets('get_dashboard', { email: state.user.email });
+      if (res && res.status === 'ok') {
+        applyRemoteDashboard(res);
+        render();
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const jenjang = document.getElementById('regJenjang').value;
+      const tingkat = document.getElementById('regTingkat').value;
+      const email = document.getElementById('regEmail').value.trim();
+      const nama = document.getElementById('regNama').value.trim();
+      const tglLahir = document.getElementById('regTgl').value;
+      const password = document.getElementById('regPass').value;
+
+      if (password.length < 8 || password.length > 12) {
+        return showAuthErr('Password harus terdiri dari 8 sampai 12 karakter.');
+      }
+      const btn = document.getElementById('btnRegSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Mendaftarkan ke Google Sheet...';
+      const user = { jenjang, tingkat, email, nama, tglLahir, password };
+      const remote = await syncToSheets('register', { user });
+      btn.disabled = false;
+      btn.textContent = 'Sign Up & Daftar ke Google Sheet';
+
+      if (remote && remote.status === 'error') {
+        return showAuthErr(remote.message || 'Sign Up gagal.');
+      }
+      const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+      users[email.toLowerCase()] = user;
+      localStorage.setItem('portal_users', JSON.stringify(users));
+      localStorage.setItem('portal_active_user', JSON.stringify(user));
+      enterApp(user, remote);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('logEmail').value.trim();
+      const password = document.getElementById('logPass').value;
+      if (password.length < 8 || password.length > 12) {
+        return showAuthErr('Password harus 8 sampai 12 karakter.');
+      }
+      const btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa di Google Sheet...';
+      const remote = await syncToSheets('login', { user: { email, password } });
+      btn.disabled = false;
+      btn.textContent = 'Sign In ke Portal';
+
+      if (remote && remote.status === 'ok' && remote.user) {
+        const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+        users[email.toLowerCase()] = { ...remote.user, password };
+        localStorage.setItem('portal_users', JSON.stringify(users));
+        localStorage.setItem('portal_active_user', JSON.stringify(remote.user));
+        enterApp(remote.user, remote);
+        return;
+      }
+      if (remote && remote.status === 'error') {
+        return showAuthErr(remote.message || 'Email atau password tidak sesuai.');
+      }
+      const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+      const localUser = users[email.toLowerCase()];
+      if (localUser && localUser.password === password) {
+        localStorage.setItem('portal_active_user', JSON.stringify(localUser));
+        enterApp(localUser, null);
+        return;
+      }
+      showAuthErr('Email atau password tidak ditemukan/sesuai.');
+    }
+
+    function logout() {
+      localStorage.removeItem('portal_active_user');
+      location.reload();
+    }
+
+
+    function enterApp(user, remoteData) {
+      state.user = user;
+      loadLocalProgress(user.email);
+      if (remoteData) applyRemoteDashboard(remoteData);
+      const params = new URLSearchParams(window.location.search);
+      const qSem = Number(params.get('sem'));
+      if (qSem === 1 || qSem === 2) {
+        state.semester = qSem;
+        document.querySelectorAll('.sem-btn').forEach((b, i) => b.classList.toggle('active', i + 1 === qSem));
+      }
+      ensureSelectedIpk();
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      updateHeaderBadge();
+      render();
+      if (!remoteData) refreshDashboardFromSheets();
+    }
+
+    function ensureSelectedIpk() {
+      const list = DATA.items.filter(x => x.sem === state.semester);
+      if (!list.length) {
+        state.selectedIpk = null;
+        return;
+      }
+      if (!state.selectedIpk || !list.some(x => x.kode_ipk === state.selectedIpk)) {
+        state.selectedIpk = list[0].kode_ipk;
+      }
+    }
+
+    function setSemester(sem) {
+      state.semester = sem;
+      document.querySelectorAll('.sem-btn').forEach((b, i) => b.classList.toggle('active', i + 1 === sem));
+      resetSim();
+      ensureSelectedIpk();
+      render();
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      const order = ['materi', 'latihan_ipk', 'latihan_uas', 'sim1', 'sim2', 'rapor'];
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        if (i < order.length) b.classList.toggle('active', order[i] === t);
+      });
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goLatihanIpk(kodeIpk) {
+      state.selectedIpk = kodeIpk;
+      setTab('latihan_ipk');
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (ans === undefined || ans === null) return false;
+      if (q.type === 'pg') return ans === q.benar;
+      if (q.type === 'pgk') {
+        if (!Array.isArray(ans) || ans.length !== q.kunci.length) return false;
+        return q.kunci.every((k, idx) => ans[idx] === k);
+      }
+      if (q.type === 'mcma') {
+        if (!Array.isArray(ans) || ans.length !== q.kunci.length) return false;
+        const a = [...ans].sort((x, y) => x - y);
+        const b = [...q.kunci].sort((x, y) => x - y);
+        return a.every((v, idx) => v === b[idx]);
+      }
+      return false;
+    }
+
+    function setDraft(store, qId, q, val, subIdx) {
+      if (q.type === 'pg') {
+        store[qId] = val;
+      } else if (q.type === 'pgk') {
+        const arr = Array.isArray(store[qId]) ? [...store[qId]] : new Array(q.pernyataan.length).fill(null);
+        arr[subIdx] = val;
+        store[qId] = arr;
+      } else if (q.type === 'mcma') {
+        const arr = Array.isArray(store[qId]) ? [...store[qId]] : [];
+        const pos = arr.indexOf(val);
+        if (pos >= 0) arr.splice(pos, 1);
+        else arr.push(val);
+        store[qId] = arr;
+      }
+    }
+
+    function renderQuestionBody(q, qId, draftStore, checkedStore, onCheckFnName, onDraftFnName, disabledAll) {
+      const draft = draftStore[qId];
+      const isChecked = checkedStore ? !!checkedStore[qId] : false;
+      const disabled = disabledAll || isChecked;
+      const typeLabel = q.type === 'pg' ? 'Pilihan Ganda' : (q.type === 'pgk' ? 'Pilihan Ganda Kompleks (Benar/Salah)' : 'MCMA (Pilih Lebih Dari Satu)');
+
+      let inner = `<div class="ipk-header"><span class="pill">${typeLabel}</span>`;
+      if (q.kode_ipk) inner += `<span class="pill warn">${q.kode_ipk}</span>`;
+      inner += `</div><div class="q-title">${q.tanya}</div>`;
+      if (q.svg) inner += `<div class="illus-box" style="margin-bottom:10px;">${q.svg}</div>`;
+
+      if (q.type === 'pg') {
+        inner += `<div class="options">` + q.opsi.map((o, oi) => {
+          let cls = 'opt-row';
+          if (isChecked) {
+            if (oi === q.benar) cls += ' correct';
+            else if (draft === oi) cls += ' wrong';
+          }
+          return `<label class="${cls}">
+            <input type="radio" name="${qId}" ${draft === oi ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', ${oi})" />
+            <span>${String.fromCharCode(65 + oi)}. ${o}</span>
+          </label>`;
+        }).join('') + `</div>`;
+      } else if (q.type === 'pgk') {
+        inner += `<table class="pgk-table"><thead><tr><th>Pernyataan</th><th class="center">Benar</th><th class="center">Salah</th></tr></thead><tbody>` +
+          q.pernyataan.map((p, si) => {
+            const cur = Array.isArray(draft) ? draft[si] : null;
+            return `<tr>
+              <td>${p}</td>
+              <td class="center"><input type="radio" name="${qId}_${si}" ${cur === true ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', true, ${si})" /></td>
+              <td class="center"><input type="radio" name="${qId}_${si}" ${cur === false ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', false, ${si})" /></td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+      } else if (q.type === 'mcma') {
+        const arr = Array.isArray(draft) ? draft : [];
+        inner += `<div class="options">` + q.opsi.map((o, oi) => {
+          let cls = 'opt-row';
+          if (isChecked) {
+            if (q.kunci.includes(oi)) cls += ' correct';
+            else if (arr.includes(oi)) cls += ' wrong';
+          }
+          return `<label class="${cls}">
+            <input type="checkbox" ${arr.includes(oi) ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', ${oi})" />
+            <span>${String.fromCharCode(65 + oi)}. ${o}</span>
+          </label>`;
+        }).join('') + `</div>`;
+      }
+
+      if (onCheckFnName && !isChecked) {
+        inner += `<div style="margin-top:10px;"><button class="btn-primary" onclick="${onCheckFnName}('${qId}')">Cek Jawaban</button></div>`;
+      }
+      if (isChecked) {
+        const ok = isQuestionCorrect(q, draft);
+        inner += `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.bahas}</div>`;
+      }
+      return inner;
+    }
+
+    function renderMateri() {
+      const items = DATA.items.filter(x => x.sem === state.semester);
+      if (!items.length) return '<div class="card">Belum ada materi pada semester ini.</div>';
+      return items.map(item => {
+        const mInfo = state.ipkMastery[item.kode_ipk] || { done: 0, total: item.soal.length, pct: 0, status: 'Belum Mulai' };
+        const statusCls = mInfo.status === 'Dikuasai' ? 'ok' : (mInfo.status === 'Perlu Pendalaman' ? 'danger' : 'warn');
+        return `<div class="card">
+          <div class="ipk-header">
+            <span class="pill">${item.kode_ipk}</span>
+            <span class="pill accent">${item.topik}</span>
+            <span class="pill ${statusCls}">Status Latihan: ${mInfo.status} (${mInfo.pct}%)</span>
+          </div>
+          <p style="margin:4px 0 6px;"><strong>Indikator Pencapaian Kompetensi (IPK):</strong> ${item.ipk}</p>
+          <div class="materi-grid">
+            <div>
+              <div>${item.materi_html}</div>
+              ${item.authentic_text ? `<div class="authentic-box"><div>${item.authentic_text}</div><div class="authentic-src">Sumber Kredibel: ${item.authentic_source}</div></div>` : ''}
+              <div class="key-points"><strong>Poin Kunci:</strong><ul>${item.poin.map(p => `<li>${p}</li>`).join('')}</ul></div>
+            </div>
+            ${item.svg ? `<div class="illus-box">${item.svg}<div class="illus-caption">${item.illus_caption || 'Ilustrasi Konsep'}</div></div>` : ''}
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn-accent" onclick="goLatihanIpk('${item.kode_ipk}')">Kerjakan Latihan IPK Ini (10 Soal) &rarr;</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function findIpkQuestion(qId) {
+      for (const item of DATA.items) {
+        for (let i = 0; i < item.soal.length; i++) {
+          if (`${item.kode_ipk}_${i}` === qId) return { item, q: item.soal[i] };
+        }
+      }
+      return null;
+    }
+
+    function onIpkDraft(qId, val, subIdx) {
+      const found = findIpkQuestion(qId);
+      if (!found) return;
+      setDraft(state.ipkDraft, qId, found.q, val, subIdx);
+      saveLocalProgress();
+    }
+
+    function resetIpkLatihan(kodeIpk) {
+      const item = DATA.items.find(x => x.kode_ipk === kodeIpk);
+      if (!item) return;
+      item.soal.forEach((_, i) => {
+        const id = `${kodeIpk}_${i}`;
+        delete state.ipkChecked[id];
+        delete state.ipkDraft[id];
+      });
+      saveLocalProgress();
+      renderContent();
+    }
+
+    async function onIpkCheck(qId) {
+      const found = findIpkQuestion(qId);
+      if (!found) return;
+      state.ipkChecked[qId] = true;
+      const item = found.item;
+      let done = 0, correct = 0;
+      item.soal.forEach((q, i) => {
+        const id = `${item.kode_ipk}_${i}`;
+        if (state.ipkChecked[id]) {
+          done++;
+          if (isQuestionCorrect(q, state.ipkDraft[id])) correct++;
+        }
+      });
+      const pct = Math.round((correct / item.soal.length) * 100);
+      const status = done < item.soal.length ? `Proses (${done}/${item.soal.length})` : (pct >= 70 ? 'Dikuasai' : 'Perlu Pendalaman');
+      state.ipkMastery[item.kode_ipk] = { done, total: item.soal.length, correct, pct, status, mapel: item.mapel, sem: item.sem };
+      saveLocalProgress();
+      updateHeaderBadge();
+      if (done === item.soal.length && state.user) {
+        const res = await syncToSheets('save_ipk', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: item.sem,
+            mapel: item.mapel,
+            kode_ipk: item.kode_ipk,
+            keterangan_ipk: `${item.topik}: ${item.ipk}`,
+            skor: pct,
+            status
+          }
+        });
+        if (res) applyRemoteDashboard(res);
+      }
+      renderContent();
+    }
+
+    function renderLatihanIpk() {
+      ensureSelectedIpk();
+      const list = DATA.items.filter(x => x.sem === state.semester);
+      if (!list.length) return '<div class="card">Belum ada latihan IPK pada semester ini.</div>';
+      const item = list.find(x => x.kode_ipk === state.selectedIpk) || list[0];
+      const mInfo = state.ipkMastery[item.kode_ipk] || { done: 0, total: item.soal.length, pct: 0, status: 'Belum Mulai' };
+      const statusCls = mInfo.status === 'Dikuasai' ? 'ok' : (mInfo.status === 'Perlu Pendalaman' ? 'danger' : 'warn');
+
+      const pickerHtml = list.length > 1
+        ? `<div class="ipk-picker">${list.map(x => `<button class="tab-btn ${x.kode_ipk === item.kode_ipk ? 'active' : ''}" onclick="state.selectedIpk='${x.kode_ipk}';renderContent()">${x.kode_ipk} — ${x.topik}</button>`).join('')}</div>`
+        : '';
+
+      const soalHtml = item.soal.map((q, qi) => {
+        const qId = `${item.kode_ipk}_${qi}`;
+        return `<div class="q-card">
+          <div style="font-weight:700; color:var(--muted); margin-bottom:6px;">Soal #${qi + 1}</div>
+          ${renderQuestionBody({ ...q }, qId, state.ipkDraft, state.ipkChecked, 'onIpkCheck', 'onIpkDraft', false)}
+        </div>`;
+      }).join('');
+
+      return `<div class="card">
+        ${pickerHtml}
+        <div class="sim-bar">
+          <div>
+            <h2 style="margin:0;">Latihan IPK ${item.kode_ipk} — ${item.topik}</h2>
+            <div style="font-size:0.86rem; color:var(--muted);">5 PG + 3 PG Kompleks + 2 MCMA • Penjelasan langsung muncul tiap menjawab.</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill ${statusCls}">${mInfo.status} (${mInfo.pct}%)</span>
+            ${mInfo.done > 0 ? `<button class="tab-btn" onclick="resetIpkLatihan('${item.kode_ipk}')">Ulangi Latihan</button>` : ''}
+          </div>
+        </div>
+        ${item.authentic_text ? `<div class="authentic-box"><div>${item.authentic_text}</div><div class="authentic-src">Sumber Kredibel: ${item.authentic_source}</div></div>` : ''}
+        ${soalHtml}
+      </div>`;
+    }
+
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function() {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function shuffleQuestionObj(q, rand) {
+      const copy = { ...q };
+      if (copy.type === 'pg') {
+        const pairs = copy.opsi.map((text, idx) => ({ text, ok: idx === copy.benar }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+        }
+        copy.opsi = pairs.map(p => p.text);
+        copy.benar = pairs.findIndex(p => p.ok);
+      } else if (copy.type === 'mcma') {
+        const kset = new Set(copy.kunci);
+        const pairs = copy.opsi.map((text, idx) => ({ text, ok: kset.has(idx) }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+        }
+        copy.opsi = pairs.map(p => p.text);
+        copy.kunci = pairs.map((p, i) => p.ok ? i : -1).filter(i => i >= 0);
+      } else if (copy.type === 'pgk') {
+        const pairs = copy.pernyataan.map((p, idx) => ({ p, k: copy.kunci[idx] }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+        }
+        copy.pernyataan = pairs.map(x => x.p);
+        copy.kunci = pairs.map(x => x.k);
+      }
+      return copy;
+    }
+
+    // Hanya mengambil soal dari mata pelajaran ini pada semester aktif (TIDAK pernah bercampur mapel lain)
+    function buildUasPackage(sem, modeOffset) {
+      const key = `${sem}_${modeOffset}`;
+      if (state.uasPackages[key]) return state.uasPackages[key];
+      const rand = seededRand((sem * 1009) + ((modeOffset + 1) * 7919));
+      const poolPg = [], poolPgk = [], poolMcma = [];
+      DATA.items.filter(x => x.sem === sem).forEach(item => {
+        item.soal.forEach((q, qi) => {
+          const wrapped = { ...q, mapel: item.mapel, kode_ipk: item.kode_ipk, id: `${key}_${item.kode_ipk}_${qi}` };
+          if (q.type === 'pg') poolPg.push(wrapped);
+          else if (q.type === 'pgk') poolPgk.push(wrapped);
+          else poolMcma.push(wrapped);
+        });
+      });
+      function shuffleArr(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function pick(arr, need) {
+        const sh = shuffleArr(arr);
+        const out = [];
+        for (let i = 0; i < need; i++) {
+          const src = shuffleQuestionObj(sh[i % sh.length], rand);
+          out.push({ ...src, id: `${key}_${src.type}_${i}` });
+        }
+        return out;
+      }
+      const qta = CONFIG.uasQuota;
+      const pkg = [
+        ...pick(poolPg, qta.pg),
+        ...pick(poolPgk, qta.pgk),
+        ...pick(poolMcma, qta.mcma),
+      ];
+      state.uasPackages[key] = pkg;
+      return pkg;
+    }
+
+    function onUasDraft(qId, val, subIdx) {
+      const pkg = buildUasPackage(state.semester, 0);
+      const q = pkg.find(x => x.id === qId);
+      if (!q) return;
+      setDraft(state.uasDraft, qId, q, val, subIdx);
+    }
+
+    function resetLatihanUas() {
+      const pkg = buildUasPackage(state.semester, 0);
+      pkg.forEach(q => {
+        delete state.uasChecked[q.id];
+        delete state.uasDraft[q.id];
+      });
+      renderContent();
+    }
+
+    async function onUasCheck(qId) {
+      state.uasChecked[qId] = true;
+      const pkg = buildUasPackage(state.semester, 0);
+      let done = 0, correct = 0;
+      pkg.forEach(q => {
+        if (state.uasChecked[q.id]) {
+          done++;
+          if (isQuestionCorrect(q, state.uasDraft[q.id])) correct++;
+        }
+      });
+      const score = Math.round((correct / pkg.length) * 100);
+      state.uasScores[`${state.semester}_${CONFIG.mapelName}_Latihan UAS`] = { score, benar: correct, total: pkg.length };
+      saveLocalProgress();
+      updateHeaderBadge();
+      if (done === pkg.length && state.user) {
+        const res = await syncToSheets('save_uas', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: state.semester,
+            mapel: CONFIG.mapelName,
+            jenis_ujian: 'Latihan UAS',
+            skor: score,
+            benar: correct,
+            total: pkg.length
+          }
+        });
+        if (res) applyRemoteDashboard(res);
+      }
+      renderContent();
+    }
+
+    function renderLatihanUas() {
+      const pkg = buildUasPackage(state.semester, 0);
+      let done = 0, correct = 0;
+      pkg.forEach(q => {
+        if (state.uasChecked[q.id]) {
+          done++;
+          if (isQuestionCorrect(q, state.uasDraft[q.id])) correct++;
+        }
+      });
+      const qta = CONFIG.uasQuota;
+      let html = `<div class="card">
+        <div class="sim-bar">
+          <div>
+            <h2 style="margin:0;">Latihan UAS ${CONFIG.mapelName} — Semester ${state.semester}</h2>
+            <span style="font-size:0.86rem; color:var(--muted);">Khusus mata pelajaran ${CONFIG.mapelName} (${pkg.length} soal: ${qta.pg} PG, ${qta.pgk} PG Kompleks, ${qta.mcma} MCMA) • Penjelasan langsung muncul tiap menjawab.</span>
+          </div>
+          <div><strong>Terjawab: ${done}/${pkg.length} | Benar: ${correct}</strong> ${done > 0 ? `<button class="tab-btn" style="margin-left:8px;" onclick="resetLatihanUas()">Ulangi</button>` : ''}</div>
+        </div>`;
+      pkg.forEach((q, idx) => {
+        html += `<div class="q-card">
+          <div style="font-weight:700; color:var(--muted); margin-bottom:6px;">Soal #${idx + 1}</div>
+          ${renderQuestionBody(q, q.id, state.uasDraft, state.uasChecked, 'onUasCheck', 'onUasDraft', false)}
+        </div>`;
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function resetSim() {
+      if (state.sim.timerId) clearInterval(state.sim.timerId);
+      state.sim = { activeMode: null, running: false, submitted: false, draft: {}, idx: 0, secLeft: 2400, timerId: null };
+    }
+
+    function startSim(modeNum) {
+      resetSim();
+      const pkg = buildUasPackage(state.semester, modeNum);
+      state.sim.activeMode = modeNum;
+      state.sim.running = true;
+      state.sim.secLeft = pkg.length * 90;
+      state.sim.timerId = setInterval(() => {
+        state.sim.secLeft--;
+        const tEl = document.getElementById('simTimer');
+        if (tEl) tEl.textContent = formatTime(state.sim.secLeft);
+        if (state.sim.secLeft <= 0) submitSim();
+      }, 1000);
+      renderContent();
+    }
+
+    function onSimDraft(qId, val, subIdx) {
+      const pkg = buildUasPackage(state.semester, state.sim.activeMode);
+      const q = pkg.find(x => x.id === qId);
+      if (!q) return;
+      setDraft(state.sim.draft, qId, q, val, subIdx);
+    }
+
+    async function submitSim() {
+      if (state.sim.timerId) clearInterval(state.sim.timerId);
+      state.sim.timerId = null;
+      state.sim.running = false;
+      state.sim.submitted = true;
+      const modeNum = state.sim.activeMode;
+      const pkg = buildUasPackage(state.semester, modeNum);
+      let benar = 0;
+      pkg.forEach(q => { if (isQuestionCorrect(q, state.sim.draft[q.id])) benar++; });
+      const score = Math.round((benar / pkg.length) * 100);
+      const label = `Simulasi UAS ${modeNum}`;
+      state.uasScores[`${state.semester}_${CONFIG.mapelName}_${label}`] = { score, benar, total: pkg.length };
+      saveLocalProgress();
+      updateHeaderBadge();
+      if (state.user) {
+        const res = await syncToSheets('save_uas', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: state.semester,
+            mapel: CONFIG.mapelName,
+            jenis_ujian: label,
+            skor: score,
+            benar,
+            total: pkg.length
+          }
+        });
+        if (res) applyRemoteDashboard(res);
+      }
+      renderContent();
+    }
+
+    function renderSimulasi(modeNum) {
+      const pkg = buildUasPackage(state.semester, modeNum);
+      const qta = CONFIG.uasQuota;
+      if (state.sim.activeMode !== modeNum || (!state.sim.running && !state.sim.submitted)) {
+        return `<div class="card">
+          <h2 style="margin-top:0;">Simulasi UAS ${modeNum} — ${CONFIG.mapelName} (Semester ${state.semester})</h2>
+          <p>Ujian simulasi berbatas waktu khusus mata pelajaran <strong>${CONFIG.mapelName}</strong>. <strong>Penjelasan baru diberikan setelah semua soal dikerjakan dan dikumpulkan.</strong></p>
+          <ul>
+            <li>Jumlah soal: <strong>${pkg.length} butir</strong> (${qta.pg} PG, ${qta.pgk} PG Kompleks, ${qta.mcma} MCMA)</li>
+            <li>Waktu: <strong>${Math.round((pkg.length * 90) / 60)} menit</strong></li>
+          </ul>
+          <button class="btn-primary" onclick="startSim(${modeNum})">Mulai Simulasi UAS ${modeNum}</button>
+        </div>`;
+      }
+
+      if (state.sim.submitted) {
+        let benar = 0;
+        pkg.forEach(q => { if (isQuestionCorrect(q, state.sim.draft[q.id])) benar++; });
+        const score = Math.round((benar / pkg.length) * 100);
+        let html = `<div class="card">
+          <div class="sim-bar" style="background:linear-gradient(135deg,#eff6ff,#ecfdf5);">
+            <div><h2 style="margin:0;">Hasil Simulasi UAS ${modeNum} — ${CONFIG.mapelName} (Sem ${state.semester})</h2>
+            <div>Skor: <strong>${score} / 100</strong> (${benar} benar dari ${pkg.length} soal)</div></div>
+            <button class="btn-primary" onclick="startSim(${modeNum})">Ulangi Simulasi ${modeNum}</button>
+          </div>`;
+        pkg.forEach((q, idx) => {
+          const checkedObj = { [q.id]: true };
+          html += `<div class="q-card">
+            <div style="font-weight:700; color:var(--muted); margin-bottom:6px;">Soal #${idx + 1}</div>
+            ${renderQuestionBody(q, q.id, state.sim.draft, checkedObj, null, 'onSimDraft', true)}
+          </div>`;
+        });
+        html += `</div>`;
+        return html;
+      }
+
+      const q = pkg[state.sim.idx];
+      return `<div class="card">
+        <div class="sim-bar">
+          <div><strong>Simulasi UAS ${modeNum} (${CONFIG.mapelName}) • Soal ${state.sim.idx + 1}/${pkg.length}</strong></div>
+          <div class="timer" id="simTimer">${formatTime(state.sim.secLeft)}</div>
+        </div>
+        <div class="nav-grid">
+          ${pkg.map((item, i) => {
+            let cls = 'nav-dot';
+            if (i === state.sim.idx) cls += ' current';
+            else if (state.sim.draft[item.id] !== undefined) cls += ' answered';
+            return `<button class="${cls}" onclick="state.sim.idx=${i};renderContent()">${i + 1}</button>`;
+          }).join('')}
+        </div>
+        <div class="q-card">${renderQuestionBody(q, q.id, state.sim.draft, null, null, 'onSimDraft', false)}</div>
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <button class="tab-btn" ${state.sim.idx === 0 ? 'disabled' : ''} onclick="state.sim.idx--;renderContent()">Sebelumnya</button>
+            <button class="tab-btn" ${state.sim.idx === pkg.length - 1 ? 'disabled' : ''} onclick="state.sim.idx++;renderContent()">Berikutnya</button>
+          </div>
+          <button class="btn-accent" onclick="submitSim()">Selesai &amp; Lihat Pembahasan</button>
+        </div>
+      </div>`;
+    }
+
+    function renderRapor() {
+      const u = state.user;
+      const semItems = DATA.items.filter(x => x.sem === state.semester);
+      const uasTypes = ['Latihan UAS', 'Simulasi UAS 1', 'Simulasi UAS 2'];
+      const myXp = state.myXp || calcLocalXp();
+      const lbRows = state.leaderboard.length ? state.leaderboard : [{
+        rank: 1, nama: u.nama, email: u.email, jenjang: u.jenjang, tingkat: u.tingkat,
+        totalXp: myXp,
+        ipkDikuasai: Object.values(state.ipkMastery).filter(m => m.status === 'Dikuasai').length
+      }];
+      return `<div class="card">
+        <div class="sim-bar" style="background:linear-gradient(135deg,#eff6ff,#ecfdf5);">
+          <div>
+            <h2 style="margin:0;">Capaian ${CONFIG.mapelName} &amp; Leaderboard</h2>
+            <div style="font-size:0.9rem;"><strong>${u.nama}</strong> • Total XP: <strong>${myXp} XP</strong> • Peringkat: <strong>${state.myRank ? '#' + state.myRank + ' dari ' + state.totalStudents : '-'}</strong></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="refreshDashboardFromSheets()">Segarkan</button>
+            <a class="btn-accent" href="./capaian.html">Buka Halaman Capaian Lengkap</a>
+          </div>
+        </div>
+
+        <h3>Nilai UAS ${CONFIG.mapelName} — Semester ${state.semester} (Nilai Terakhir)</h3>
+        <table class="rapor-table">
+          <thead><tr><th>Jenis Evaluasi</th><th>Skor</th><th>Benar / Total</th><th>XP</th></tr></thead>
+          <tbody>
+            ${uasTypes.map(t => {
+              const r = state.uasScores[`${state.semester}_${CONFIG.mapelName}_${t}`];
+              return `<tr><td>${t}</td><td>${r ? r.score : '-'}</td><td>${r ? `${r.benar} / ${r.total}` : 'Belum dikerjakan'}</td><td>${r ? `${r.score * 2} XP` : '0 XP'}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:18px;">Penguasaan IPK ${CONFIG.mapelName} — Semester ${state.semester}</h3>
+        <table class="rapor-table">
+          <thead><tr><th>Kode IPK</th><th>Topik &amp; Isi IPK</th><th>Skor Terakhir</th><th>Status</th></tr></thead>
+          <tbody>
+            ${semItems.map(it => {
+              const m = state.ipkMastery[it.kode_ipk] || { pct: 0, status: 'Belum Mulai' };
+              return `<tr><td>${it.kode_ipk}</td><td><strong>${it.topik}</strong><br/><small style="color:var(--muted);">${it.ipk}</small></td><td>${m.pct}%</td><td>${m.status}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:18px;">Leaderboard Peringkat Siswa</h3>
+        <table class="rapor-table">
+          <thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Jenjang / Kelas</th><th>IPK Dikuasai</th><th>Total XP</th></tr></thead>
+          <tbody>
+            ${lbRows.map(row => {
+              const isMe = String(row.email).toLowerCase() === String(u.email).toLowerCase();
+              return `<tr style="${isMe ? 'background:#dbeafe;font-weight:700;' : ''}">
+                <td>#${row.rank}</td>
+                <td>${row.nama} ${isMe ? '(Anda)' : ''}</td>
+                <td>${row.jenjang} Kelas ${row.tingkat}</td>
+                <td>${row.ipkDikuasai}</td>
+                <td>⚡ ${row.totalXp} XP</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    function renderContent() {
+      const el = document.getElementById('contentArea');
+      if (state.tab === 'materi') el.innerHTML = renderMateri();
+      else if (state.tab === 'latihan_ipk') el.innerHTML = renderLatihanIpk();
+      else if (state.tab === 'latihan_uas') el.innerHTML = renderLatihanUas();
+      else if (state.tab === 'sim1') el.innerHTML = renderSimulasi(1);
+      else if (state.tab === 'sim2') el.innerHTML = renderSimulasi(2);
+      else el.innerHTML = renderRapor();
+    }
+
+    function render() {
+      renderContent();
+    }
+
+    document.getElementById('regJenjang').value = CONFIG.defaultJenjang;
+    syncTingkatOptions();
+    const savedActive = localStorage.getItem('portal_active_user');
+    if (savedActive) {
+      enterApp(JSON.parse(savedActive), null);
+    }
+  </script>
+</body>
+</html>

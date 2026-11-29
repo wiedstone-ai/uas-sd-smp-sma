@@ -209,7 +209,7 @@
       <div class="card">
         <h2 style="margin-top:0;">Nilai Latihan UAS &amp; Simulasi UAS (Nilai Terakhir)</h2>
         <table>
-          <thead><tr><th>Jenjang/Kls</th><th>Sem</th><th>Jenis Evaluasi</th><th>Skor</th><th>Benar / Total</th><th>XP</th></tr></thead>
+          <thead><tr><th>Jenjang/Kls</th><th>Sem</th><th>Mata Pelajaran</th><th>Jenis Evaluasi</th><th>Skor</th><th>Benar / Total</th><th>XP</th></tr></thead>
           <tbody id="uasBody"></tbody>
         </table>
       </div>
@@ -342,12 +342,13 @@
         ? uass.map(r => `<tr>
             <td>${r.jenjang} Kls ${r.tingkat}</td>
             <td>${r.semester}</td>
+            <td>${r.mapel || '-'}</td>
             <td>${r.jenis_ujian}</td>
             <td>${r.skor}</td>
             <td>${r.benar} / ${r.total}</td>
             <td>⚡ ${r.xp} XP</td>
           </tr>`).join('')
-        : '<tr><td colspan="6">Belum ada Latihan UAS atau Simulasi UAS yang diselesaikan.</td></tr>';
+        : '<tr><td colspan="7">Belum ada Latihan UAS atau Simulasi UAS yang diselesaikan.</td></tr>';
     }
 
     function logout() {
