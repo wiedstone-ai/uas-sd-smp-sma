@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar & Simulasi UAS (SD - SMP - SMA) Berbasis IPK</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #f4f7fb;
+      color: #162235;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+    .container { max-width: 1020px; margin: 28px auto; padding: 0 18px 48px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d8e1ee;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+    .pill.sd { background: #ccfbf1; color: #0f766e; }
+    .card h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0 0 16px; color: #5a6a85; font-size: 0.9rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: #1e40af; }
+    .files-box {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid #d8e1ee;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .files-box ul { margin: 8px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Belajar &amp; Simulasi UAS Berbasis IPK</h1>
+    <p>Acuan Permendikdasmen No. 13 Tahun 2025 &amp; Keputusan Kepala BSKAP No. 046/H/KR/2025</p>
+  </header>
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="pill sd">Jenjang SD • Fase A</span>
+          <h2>Kelas 2 SD</h2>
+          <p>8 Mata Pelajaran, 18 IPK (180 soal latihan materi), Latihan UAS &amp; Simulasi UAS 1 &amp; 2 (30 soal/paket).</p>
+        </div>
+        <a class="btn" href="./kelas-2.html">Buka Kelas 2 SD</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="pill sd">Jenjang SD • Fase C</span>
+          <h2>Kelas 5 SD</h2>
+          <p>10 Mata Pelajaran, 24 IPK (240 soal latihan materi), Latihan UAS &amp; Simulasi UAS 1 &amp; 2 (30 soal/paket).</p>
+        </div>
+        <a class="btn" href="./kelas-5.html">Buka Kelas 5 SD</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="pill">Jenjang SMP • Fase D</span>
+          <h2>Kelas 9 SMP</h2>
+          <p>12 Mata Pelajaran, 28 IPK (280 soal latihan materi), Latihan UAS &amp; Simulasi UAS 1 &amp; 2 (40 soal/paket).</p>
+        </div>
+        <a class="btn" href="./kelas-9.html">Buka Kelas 9 SMP</a>
+      </div>
+    </div>
+
+    <div class="files-box">
+      <h3 style="margin-top:0;">Dokumen Kurikulum &amp; Integrasi</h3>
+      <ul>
+        <li><a href="./CP_TP_IPK_SD_Kurikulum_Merdeka_2025.xlsx">CP_TP_IPK_SD_Kurikulum_Merdeka_2025.xlsx</a> (Pemetaan CP, TP, Topik Spesifik &amp; IPK SD)</li>
+        <li><a href="./CP_TP_IPK_SMP_Kurikulum_Merdeka_2025.xlsx">CP_TP_IPK_SMP_Kurikulum_Merdeka_2025.xlsx</a> (Pemetaan CP, TP, Topik Spesifik &amp; IPK SMP)</li>
+        <li><a href="./Code_Google_Apps_Script.gs">Code_Google_Apps_Script.gs</a> (Skrip koneksi ke Google Sheets)</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

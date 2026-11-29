@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar & UAS Kelas 2 SD (Berbasis IPK)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --text: #162235;
+      --muted: #5a6a85;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --border: #d8e1ee;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-inner h1 { margin: 0; font-size: 1.35rem; }
+    .header-inner p { margin: 3px 0 0; font-size: 0.86rem; opacity: 0.92; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sem-switch {
+      display: flex;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .sem-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .sem-btn.active { background: #fff; color: #1e3a8a; }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 920px) { .container { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+      position: sticky;
+      top: 16px;
+    }
+    .sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mapel-list { display: flex; flex-direction: column; gap: 6px; }
+    .mapel-btn {
+      text-align: left;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .mapel-btn:hover { border-color: var(--primary); }
+    .mapel-btn.active { background: var(--primary); color: #fff; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.08);
+      white-space: nowrap;
+    }
+    .mapel-btn.active .badge { background: rgba(255,255,255,0.22); }
+    .main { display: flex; flex-direction: column; gap: 16px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .ipk-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .pill.accent { background: var(--accent-soft); color: var(--accent); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .materi-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .materi-grid { grid-template-columns: 1fr; } }
+    .illus-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .illus-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .illus-caption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .authentic-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .authentic-src { font-size: 0.78rem; color: #92400e; margin-top: 6px; font-style: italic; }
+    .key-points {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .key-points ul { margin: 6px 0 0; padding-left: 18px; }
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .opt-row.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-row.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .pgk-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .pgk-table th, .pgk-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .pgk-table th { background: var(--surface-2); text-align: left; }
+    .pgk-table td.center { text-align: center; width: 78px; }
+    .explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--ok);
+      font-size: 0.9rem;
+    }
+    .explain.bad { background: #fef2f2; border-left-color: var(--danger); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .sim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .timer {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .nav-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-dot.current { background: var(--primary); color: #fff; }
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .form-group input, .form-group select {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+    }
+    .err-msg {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .rapor-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .rapor-table th, .rapor-table td { border: 1px solid var(--border); padding: 8px 10px; font-size: 0.88rem; }
+    .rapor-table th { background: var(--surface-2); text-align: left; }
+  </style>
+</head>
+<body>
+  <!-- AUTH GATE -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <h2 style="margin:0 0 4px; color:#1e3a8a;">Portal Belajar & UAS — Kelas 2 SD (Fase A)</h2>
+      <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">Silakan lengkapi identitas diri untuk mengakses materi, latihan IPK, dan simulasi UAS.</p>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button id="btnModeReg" class="tab-btn active" style="flex:1;" onclick="switchAuthMode('reg')">Daftar Siswa Baru</button>
+        <button id="btnModeLogin" class="tab-btn" style="flex:1;" onclick="switchAuthMode('login')">Masuk (Sudah Daftar)</button>
+      </div>
+      <div id="authErr" class="err-msg hidden"></div>
+
+      <form id="regForm" onsubmit="handleRegister(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jenjang</label>
+            <select id="regJenjang" required onchange="syncTingkatOptions()">
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tingkat (Kelas 1–12)</label>
+            <select id="regTingkat" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email (sebagai Username)</label>
+          <input type="email" id="regEmail" placeholder="contoh: siswa@sekolah.sch.id" required />
+        </div>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="regNama" placeholder="Nama lengkap sesuai absen" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tanggal Lahir</label>
+            <input type="date" id="regTgl" required />
+          </div>
+          <div class="form-group">
+            <label>Password (8–12 karakter)</label>
+            <input type="password" id="regPass" minlength="8" maxlength="12" placeholder="8-12 karakter bebas" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Masuk & Simpan Identitas</button>
+      </form>
+
+      <form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email (Username)</label>
+          <input type="email" id="logEmail" required />
+        </div>
+        <div class="form-group">
+          <label>Password (8–12 karakter)</label>
+          <input type="password" id="logPass" minlength="8" maxlength="12" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Masuk ke Portal</button>
+      </form>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+        <span id="gsStatusAuth" style="color:var(--muted);">Google Sheets: Mode Lokal</span>
+        <button type="button" class="tab-btn" style="padding:5px 10px; font-size:0.78rem;" onclick="openGsModal()">Atur Koneksi Google Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>Portal Belajar & UAS — Kelas 2 SD (Fase A)</h1>
+          <p id="userBanner">Berbasis IPK • Kurikulum Merdeka 2025</p>
+        </div>
+        <div class="header-actions">
+          <div class="sem-switch">
+            <button class="sem-btn active" onclick="setSemester(1)">Semester 1 (Ganjil)</button>
+            <button class="sem-btn" onclick="setSemester(2)">Semester 2 (Genap)</button>
+          </div>
+          <button class="btn-ghost" onclick="openGsModal()">Google Sheets</button>
+          <button class="btn-ghost" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar">
+        <h3>Mata Pelajaran</h3>
+        <div id="mapelList" class="mapel-list"></div>
+      </aside>
+
+      <main class="main">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setTab('materi')">1. Materi & Latihan IPK (10 Soal)</button>
+          <button class="tab-btn" onclick="setTab('latihan_uas')">2. Latihan UAS</button>
+          <button class="tab-btn" onclick="setTab('sim1')">3. Simulasi UAS 1</button>
+          <button class="tab-btn" onclick="setTab('sim2')">4. Simulasi UAS 2</button>
+          <button class="tab-btn" onclick="setTab('rapor')">5. Rapor & Penguasaan IPK</button>
+        </div>
+        <div id="contentArea"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- GOOGLE SHEETS CONFIG MODAL -->
+  <div id="gsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin-top:0;">Koneksi Google Sheets</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        Data identitas, penguasaan IPK, nilai Latihan UAS, Simulasi UAS 1 &amp; 2 akan disinkronkan ke:
+        <br/><a href="https://docs.google.com/spreadsheets/d/1nNFPzRCanJPvd-2HGlSNBWAtWuy5yu5MePI1fdf-zUw/edit?usp=sharing" target="_blank">Buka Google Spreadsheet Target</a>
+      </p>
+      <div class="form-group">
+        <label>URL Web App Google Apps Script (dari Deploy &rarr; Web App)</label>
+        <input type="url" id="gsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted);">
+        Belum ada URL? Buka Spreadsheet &rarr; <strong>Extensions &rarr; Apps Script</strong> &rarr; tempel isi file <code>Code_Google_Apps_Script.gs</code> &rarr; <strong>Deploy &rarr; Web App (Anyone)</strong>. Tanpa URL, data tetap tersimpan otomatis di browser (localStorage).
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="tab-btn" onclick="closeGsModal()">Tutup</button>
+        <button class="btn-primary" onclick="saveGsUrl()">Simpan URL</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      defaultJenjang: "SD",
+      defaultTingkat: 2,
+      uasQuota: {"pg": 15, "pgk": 9, "mcma": 6},
+      gasWebAppUrl: ""
+    };
+    const DATA = {"items": [{"sem": 1, "mapel": "Matematika", "kode_ipk": "MTK.2.1.a", "topik": "Bilangan Cacah & Penjumlahan Bersusun", "tp": "Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500.", "ipk": "Menghitung penjumlahan dan pengurangan bersusun dengan teknik menyimpan/meminjam.", "materi_html": "<p>Pada penjumlahan dan pengurangan bersusun, luruskan nilai tempat ratusan, puluhan, dan satuan. Jika hasil jumlah satuan mencapai 10 atau lebih, simpan 1 ke kolom puluhan.</p>", "poin": ["Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu.", "1 puluhan = 10 satuan; 1 ratusan = 10 puluhan."], "svg": "", "soal": [{"type": "pg", "tanya": "Hasil dari 147 + 125 adalah ...", "opsi": ["262", "272", "282", "372"], "benar": 1, "bahas": "Satuan: 7+5=12 (tulis 2, simpan 1). Puluhan: 1+4+2=7. Ratusan: 1+1=2 → 272.", "svg": ""}, {"type": "pg", "tanya": "Hasil dari 250 - 115 adalah ...", "opsi": ["135", "145", "165", "365"], "benar": 0, "bahas": "250 - 115 = 135.", "svg": ""}, {"type": "pg", "tanya": "Dalam penerapan 'Bilangan Cacah & Penjumlahan Bersusun', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "1 puluhan = 10 satuan; 1 ratusan = 10 puluhan.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Bilangan Cacah & Penjumlahan Bersusun, prinsip penting yang berlaku adalah: 1 puluhan = 10 satuan; 1 ratusan = 10 puluhan."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Bilangan Cacah & Penjumlahan Bersusun' adalah ...", "opsi": ["Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500."}, {"type": "pg", "tanya": "[Bilangan Cacah & Penjumlahan Bersusun] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu.", "Bilangan Cacah & Penjumlahan Bersusun tidak berkaitan dengan kompetensi MTK.2.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Bilangan Cacah & Penjumlahan Bersusun: Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Bilangan Cacah & Penjumlahan Bersusun' berikut:", "pernyataan": ["Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu.", "Materi 'Bilangan Cacah & Penjumlahan Bersusun' tidak memiliki hubungan dengan IPK MTK.2.1.a.", "Salah satu target belajarnya adalah: Menghitung penjumlahan dan pengurangan bersusun dengan teknik menyimpan/meminjam."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MTK.2.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MTK.2.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Bilangan Cacah & Penjumlahan Bersusun' berikut:", "pernyataan": ["1 puluhan = 10 satuan; 1 ratusan = 10 puluhan.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (1 puluhan = 10 satuan; 1 ratusan = 10 puluhan.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Matematika (MTK.2.1.a):", "pernyataan": ["Topik 'Bilangan Cacah & Penjumlahan Bersusun' dipelajari pada Semester 1.", "Topik Bilangan Cacah & Penjumlahan Bersusun mendukung pencapaian MTK.2.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Bilangan Cacah & Penjumlahan Bersusun' (MTK.2.1.a):", "opsi": ["Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "1 puluhan = 10 satuan; 1 ratusan = 10 puluhan.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Hitung mulai dari kolom satuan (paling kanan) terlebih dahulu. dan (C) 1 puluhan = 10 satuan; 1 ratusan = 10 puluhan.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Bilangan Cacah & Penjumlahan Bersusun'?", "opsi": ["Menguasai indikator: Menghitung penjumlahan dan pengurangan bersusun dengan teknik menyimpan/meminjam.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Bilangan Cacah & Penjumlahan Bersusun diarahkan pada penguasaan IPK (Menghitung penjumlahan dan pengurangan bersusun dengan teknik menyimpan/meminjam.) dan TP (Melakukan penjumlahan dan pengurangan bersusun bilangan sampai 500.)."}]}, {"sem": 1, "mapel": "Matematika", "kode_ipk": "MTK.2.2.a", "topik": "Perkalian dan Pembagian Dasar", "tp": "Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar.", "ipk": "Menyelesaikan soal perkalian dan pembagian dasar menggunakan tabel atau gambar.", "materi_html": "<p>Perkalian adalah penjumlahan berulang dari bilangan yang sama (contoh: 3 × 4 = 4 + 4 + 4 = 12). Pembagian adalah pengurangan berulang sampai habis atau membagi sama rata.</p>", "poin": ["a × b = penjumlahan b sebanyak a kali.", "Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri."], "svg": "", "soal": [{"type": "pg", "tanya": "Bentuk perkalian dari 5 + 5 + 5 + 5 adalah ...", "opsi": ["5 × 3", "4 × 5", "5 × 5", "4 + 5"], "benar": 1, "bahas": "Angka 5 dijumlahkan sebanyak 4 kali, ditulis 4 × 5 = 20.", "svg": ""}, {"type": "pg", "tanya": "Ibu memiliki 18 kue yang dibagikan sama rata kepada 3 anak. Tiap anak mendapat ...", "opsi": ["4 kue", "5 kue", "6 kue", "9 kue"], "benar": 2, "bahas": "18 ÷ 3 = 6 kue.", "svg": ""}, {"type": "pg", "tanya": "Dalam penerapan 'Perkalian dan Pembagian Dasar', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Perkalian dan Pembagian Dasar, prinsip penting yang berlaku adalah: Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Perkalian dan Pembagian Dasar' adalah ...", "opsi": ["Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar."}, {"type": "pg", "tanya": "[Perkalian dan Pembagian Dasar] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["a × b = penjumlahan b sebanyak a kali.", "Perkalian dan Pembagian Dasar tidak berkaitan dengan kompetensi MTK.2.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Perkalian dan Pembagian Dasar: a × b = penjumlahan b sebanyak a kali."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Perkalian dan Pembagian Dasar' berikut:", "pernyataan": ["a × b = penjumlahan b sebanyak a kali.", "Materi 'Perkalian dan Pembagian Dasar' tidak memiliki hubungan dengan IPK MTK.2.2.a.", "Salah satu target belajarnya adalah: Menyelesaikan soal perkalian dan pembagian dasar menggunakan tabel atau gambar."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MTK.2.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MTK.2.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Perkalian dan Pembagian Dasar' berikut:", "pernyataan": ["Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Matematika (MTK.2.2.a):", "pernyataan": ["Topik 'Perkalian dan Pembagian Dasar' dipelajari pada Semester 1.", "Topik Perkalian dan Pembagian Dasar mendukung pencapaian MTK.2.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Perkalian dan Pembagian Dasar' (MTK.2.2.a):", "opsi": ["a × b = penjumlahan b sebanyak a kali.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) a × b = penjumlahan b sebanyak a kali. dan (C) Bilangan berapa pun dikalikan 0 hasilnya 0; dikalikan 1 hasilnya bilangan itu sendiri.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Perkalian dan Pembagian Dasar'?", "opsi": ["Menguasai indikator: Menyelesaikan soal perkalian dan pembagian dasar menggunakan tabel atau gambar.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Perkalian dan Pembagian Dasar diarahkan pada penguasaan IPK (Menyelesaikan soal perkalian dan pembagian dasar menggunakan tabel atau gambar.) dan TP (Mengenal konsep perkalian sebagai penjumlahan berulang dan pembagian dasar.)."}]}, {"sem": 1, "mapel": "Bahasa Indonesia", "kode_ipk": "BI.A.1.a", "topik": "Membaca Nyaring & Kosakata Dasar", "tp": "Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana.", "ipk": "Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar.", "materi_html": "<p>Membaca nyaring dilakukan dengan suara jelas, pelafalan tepat, dan berhenti sejenak pada tanda koma atau titik agar isi cerita mudah dipahami pendengar.</p>", "poin": ["Berhenti sebentar saat bertemu tanda titik (.).", "Gunakan nada bertanya saat bertemu tanda tanya (?)."], "svg": "", "soal": [{"type": "pg", "tanya": "Tanda baca yang digunakan di akhir kalimat tanya adalah ...", "opsi": ["Tanda titik (.)", "Tanda seru (!)", "Tanda tanya (?)", "Tanda koma (,)"], "benar": 2, "bahas": "Kalimat tanya selalu diakhiri dengan tanda tanya (?).", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK BI.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Membaca Nyaring & Kosakata Dasar' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (BI.A.1.a) menuntut siswa mampu: Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar."}, {"type": "pg", "tanya": "Dalam penerapan 'Membaca Nyaring & Kosakata Dasar', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Gunakan nada bertanya saat bertemu tanda tanya (?).", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Membaca Nyaring & Kosakata Dasar, prinsip penting yang berlaku adalah: Gunakan nada bertanya saat bertemu tanda tanya (?)."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Membaca Nyaring & Kosakata Dasar' adalah ...", "opsi": ["Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana."}, {"type": "pg", "tanya": "[Membaca Nyaring & Kosakata Dasar] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Berhenti sebentar saat bertemu tanda titik (.).", "Membaca Nyaring & Kosakata Dasar tidak berkaitan dengan kompetensi BI.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Membaca Nyaring & Kosakata Dasar: Berhenti sebentar saat bertemu tanda titik (.)."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Membaca Nyaring & Kosakata Dasar' berikut:", "pernyataan": ["Berhenti sebentar saat bertemu tanda titik (.).", "Materi 'Membaca Nyaring & Kosakata Dasar' tidak memiliki hubungan dengan IPK BI.A.1.a.", "Salah satu target belajarnya adalah: Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK BI.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung BI.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Membaca Nyaring & Kosakata Dasar' berikut:", "pernyataan": ["Gunakan nada bertanya saat bertemu tanda tanya (?).", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Gunakan nada bertanya saat bertemu tanda tanya (?).) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Bahasa Indonesia (BI.A.1.a):", "pernyataan": ["Topik 'Membaca Nyaring & Kosakata Dasar' dipelajari pada Semester 1.", "Topik Membaca Nyaring & Kosakata Dasar mendukung pencapaian BI.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Membaca Nyaring & Kosakata Dasar' (BI.A.1.a):", "opsi": ["Berhenti sebentar saat bertemu tanda titik (.).", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Gunakan nada bertanya saat bertemu tanda tanya (?).", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Berhenti sebentar saat bertemu tanda titik (.). dan (C) Gunakan nada bertanya saat bertemu tanda tanya (?).."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Membaca Nyaring & Kosakata Dasar'?", "opsi": ["Menguasai indikator: Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Membaca Nyaring & Kosakata Dasar diarahkan pada penguasaan IPK (Melafalkan suku kata dan kalimat sederhana dengan intonasi wajar.) dan TP (Memahami isi cerita pendek yang disimak dan membaca kalimat sederhana.)."}], "authentic_text": "<strong>Pantun Anak Nusantara</strong><br/><em>Jalan-jalan ke pasar baru, jangan lupa membeli pita.<br/>Rajin-rajinlah membaca buku, agar luas ilmu kita.</em>", "authentic_source": "Buku Teks Bahasa Indonesia SD Kurikulum Merdeka (Kemendikdasmen)"}, {"sem": 1, "mapel": "Pendidikan Pancasila", "kode_ipk": "PP.A.1.a", "topik": "Simbol & Bunyi Sila Pancasila", "tp": "Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah.", "ipk": "Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat.", "materi_html": "<p>Lambang negara Indonesia adalah Garuda Pancasila. Di dadanya terdapat perisai berisi lima simbol sila: Bintang (1), Rantai (2), Pohon Beringin (3), Kepala Banteng (4), dan Padi & Kapas (5).</p>", "poin": ["Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin", "Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas"], "svg": "", "soal": [{"type": "pg", "tanya": "Simbol sila ketiga Pancasila (Persatuan Indonesia) adalah ...", "opsi": ["Bintang", "Rantai", "Pohon Beringin", "Padi dan Kapas"], "benar": 2, "bahas": "Pohon Beringin melambangkan sila ketiga Pancasila.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PP.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Simbol & Bunyi Sila Pancasila' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PP.A.1.a) menuntut siswa mampu: Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat."}, {"type": "pg", "tanya": "Dalam penerapan 'Simbol & Bunyi Sila Pancasila', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Simbol & Bunyi Sila Pancasila, prinsip penting yang berlaku adalah: Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas"}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Simbol & Bunyi Sila Pancasila' adalah ...", "opsi": ["Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah."}, {"type": "pg", "tanya": "[Simbol & Bunyi Sila Pancasila] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin", "Simbol & Bunyi Sila Pancasila tidak berkaitan dengan kompetensi PP.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Simbol & Bunyi Sila Pancasila: Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin"}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Simbol & Bunyi Sila Pancasila' berikut:", "pernyataan": ["Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin", "Materi 'Simbol & Bunyi Sila Pancasila' tidak memiliki hubungan dengan IPK PP.A.1.a.", "Salah satu target belajarnya adalah: Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PP.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PP.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Simbol & Bunyi Sila Pancasila' berikut:", "pernyataan": ["Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Pendidikan Pancasila (PP.A.1.a):", "pernyataan": ["Topik 'Simbol & Bunyi Sila Pancasila' dipelajari pada Semester 1.", "Topik Simbol & Bunyi Sila Pancasila mendukung pencapaian PP.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Simbol & Bunyi Sila Pancasila' (PP.A.1.a):", "opsi": ["Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Sila 1: Bintang | Sila 2: Rantai | Sila 3: Pohon Beringin dan (C) Sila 4: Kepala Banteng | Sila 5: Padi dan Kapas."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Simbol & Bunyi Sila Pancasila'?", "opsi": ["Menguasai indikator: Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Simbol & Bunyi Sila Pancasila diarahkan pada penguasaan IPK (Memasangkan lima simbol Garuda Pancasila dengan bunyi sila secara tepat.) dan TP (Menghubungkan simbol sila Pancasila dengan bunyi sila dan sikap di rumah.)."}]}, {"sem": 1, "mapel": "Pendidikan Agama dan Budi Pekerti", "kode_ipk": "PAI.A.1.a", "topik": "Huruf Hijaiyah, Harakat & Surah Pendek", "tp": "Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "ipk": "Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah.", "materi_html": "<p>Harakat adalah tanda baca pada huruf hijaiyah: Fathah (di atas, bunyi 'a'), Kasrah (di bawah, bunyi 'i'), dan Dammah (seperti wau kecil di atas, bunyi 'u').</p>", "poin": ["Fathah = a | Kasrah = i | Dammah = u"], "svg": "", "soal": [{"type": "pg", "tanya": "Tanda baca harakat yang terletak di bawah huruf hijaiyah dan berbunyi 'i' adalah ...", "opsi": ["Fathah", "Kasrah", "Dammah", "Sukun"], "benar": 1, "bahas": "Kasrah berada di bawah huruf dan dibaca 'i'.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PAI.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Huruf Hijaiyah, Harakat & Surah Pendek' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PAI.A.1.a) menuntut siswa mampu: Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah."}, {"type": "pg", "tanya": "Dalam penerapan 'Huruf Hijaiyah, Harakat & Surah Pendek', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Huruf Hijaiyah, Harakat & Surah Pendek, prinsip penting yang berlaku adalah: Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Huruf Hijaiyah, Harakat & Surah Pendek' adalah ...", "opsi": ["Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan."}, {"type": "pg", "tanya": "[Huruf Hijaiyah, Harakat & Surah Pendek] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Fathah = a | Kasrah = i | Dammah = u", "Huruf Hijaiyah, Harakat & Surah Pendek tidak berkaitan dengan kompetensi PAI.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Huruf Hijaiyah, Harakat & Surah Pendek: Fathah = a | Kasrah = i | Dammah = u"}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Huruf Hijaiyah, Harakat & Surah Pendek' berikut:", "pernyataan": ["Fathah = a | Kasrah = i | Dammah = u", "Materi 'Huruf Hijaiyah, Harakat & Surah Pendek' tidak memiliki hubungan dengan IPK PAI.A.1.a.", "Salah satu target belajarnya adalah: Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PAI.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PAI.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Huruf Hijaiyah, Harakat & Surah Pendek' berikut:", "pernyataan": ["Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Pendidikan Agama dan Budi Pekerti (PAI.A.1.a):", "pernyataan": ["Topik 'Huruf Hijaiyah, Harakat & Surah Pendek' dipelajari pada Semester 1.", "Topik Huruf Hijaiyah, Harakat & Surah Pendek mendukung pencapaian PAI.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Huruf Hijaiyah, Harakat & Surah Pendek' (PAI.A.1.a):", "opsi": ["Fathah = a | Kasrah = i | Dammah = u", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Fathah = a | Kasrah = i | Dammah = u dan (C) Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Huruf Hijaiyah, Harakat & Surah Pendek'?", "opsi": ["Menguasai indikator: Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Huruf Hijaiyah, Harakat & Surah Pendek diarahkan pada penguasaan IPK (Mengidentifikasi huruf hijaiyah tunggal beserta fathah, kasrah, dammah.) dan TP (Melafalkan huruf hijaiyah berharakat dan surah pendek pilihan.)."}]}, {"sem": 1, "mapel": "PJOK", "kode_ipk": "PJOK.A.1.a", "topik": "Gerak Lokomotor & Nonlokomotor", "tp": "Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan.", "ipk": "Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional.", "materi_html": "<p>Gerak lokomotor adalah gerak berpindah tempat (berjalan, berlari, melompat). Gerak nonlokomotor adalah gerak tanpa berpindah tempat (membungkuk, memutar tangan, berdiri satu kaki).</p>", "poin": ["Berjalan dan berlari = gerak lokomotor.", "Menekuk lutut di tempat = gerak nonlokomotor."], "svg": "", "soal": [{"type": "pg", "tanya": "Contoh gerak lokomotor (berpindah tempat) adalah ...", "opsi": ["Berdiri tegak", "Menggelengkan kepala", "Berlari dan melompat ke depan", "Mengayun lengan di tempat"], "benar": 2, "bahas": "Berlari dan melompat membuat tubuh berpindah dari satu titik ke titik lain.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PJOK.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Gerak Lokomotor & Nonlokomotor' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PJOK.A.1.a) menuntut siswa mampu: Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional."}, {"type": "pg", "tanya": "Dalam penerapan 'Gerak Lokomotor & Nonlokomotor', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menekuk lutut di tempat = gerak nonlokomotor.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Gerak Lokomotor & Nonlokomotor, prinsip penting yang berlaku adalah: Menekuk lutut di tempat = gerak nonlokomotor."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Gerak Lokomotor & Nonlokomotor' adalah ...", "opsi": ["Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan."}, {"type": "pg", "tanya": "[Gerak Lokomotor & Nonlokomotor] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Berjalan dan berlari = gerak lokomotor.", "Gerak Lokomotor & Nonlokomotor tidak berkaitan dengan kompetensi PJOK.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Gerak Lokomotor & Nonlokomotor: Berjalan dan berlari = gerak lokomotor."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Gerak Lokomotor & Nonlokomotor' berikut:", "pernyataan": ["Berjalan dan berlari = gerak lokomotor.", "Materi 'Gerak Lokomotor & Nonlokomotor' tidak memiliki hubungan dengan IPK PJOK.A.1.a.", "Salah satu target belajarnya adalah: Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PJOK.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PJOK.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Gerak Lokomotor & Nonlokomotor' berikut:", "pernyataan": ["Menekuk lutut di tempat = gerak nonlokomotor.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menekuk lutut di tempat = gerak nonlokomotor.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran PJOK (PJOK.A.1.a):", "pernyataan": ["Topik 'Gerak Lokomotor & Nonlokomotor' dipelajari pada Semester 1.", "Topik Gerak Lokomotor & Nonlokomotor mendukung pencapaian PJOK.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Gerak Lokomotor & Nonlokomotor' (PJOK.A.1.a):", "opsi": ["Berjalan dan berlari = gerak lokomotor.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menekuk lutut di tempat = gerak nonlokomotor.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Berjalan dan berlari = gerak lokomotor. dan (C) Menekuk lutut di tempat = gerak nonlokomotor.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Gerak Lokomotor & Nonlokomotor'?", "opsi": ["Menguasai indikator: Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Gerak Lokomotor & Nonlokomotor diarahkan pada penguasaan IPK (Mendemonstrasikan kombinasi gerak lokomotor dalam permainan tradisional.) dan TP (Mempraktikkan gerak berjalan, berlari, melompat, dan keseimbangan.)."}]}, {"sem": 1, "mapel": "Seni dan Budaya", "kode_ipk": "SB.A.1.a", "topik": "Unsur Garis, Warna & Pola Irama", "tp": "Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "ipk": "Mengelompokkan benda berdasar warna dan menirukan ketukan irama.", "materi_html": "<p>Tiga warna dasar (primer) adalah merah, kuning, dan biru. Jika dicampur, warna primer menghasilkan warna sekunder (oranye, hijau, ungu).</p>", "poin": ["Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu."], "svg": "", "soal": [{"type": "pg", "tanya": "Tiga warna dasar (warna primer) adalah ...", "opsi": ["Hijau, ungu, oranye", "Merah, kuning, biru", "Hitam, putih, abu-abu", "Cokelat, merah muda, biru"], "benar": 1, "bahas": "Merah, kuning, dan biru adalah warna primer yang tidak bisa dibuat dari campuran warna lain.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK SB.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Unsur Garis, Warna & Pola Irama' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Mengelompokkan benda berdasar warna dan menirukan ketukan irama.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (SB.A.1.a) menuntut siswa mampu: Mengelompokkan benda berdasar warna dan menirukan ketukan irama."}, {"type": "pg", "tanya": "Dalam penerapan 'Unsur Garis, Warna & Pola Irama', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Unsur Garis, Warna & Pola Irama, prinsip penting yang berlaku adalah: Mengidentifikasi warna primer/sekunder dan pola irama sederhana."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Unsur Garis, Warna & Pola Irama' adalah ...", "opsi": ["Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mengidentifikasi warna primer/sekunder dan pola irama sederhana."}, {"type": "pg", "tanya": "[Unsur Garis, Warna & Pola Irama] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu.", "Unsur Garis, Warna & Pola Irama tidak berkaitan dengan kompetensi SB.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Unsur Garis, Warna & Pola Irama: Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Unsur Garis, Warna & Pola Irama' berikut:", "pernyataan": ["Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu.", "Materi 'Unsur Garis, Warna & Pola Irama' tidak memiliki hubungan dengan IPK SB.A.1.a.", "Salah satu target belajarnya adalah: Mengelompokkan benda berdasar warna dan menirukan ketukan irama."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK SB.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung SB.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Unsur Garis, Warna & Pola Irama' berikut:", "pernyataan": ["Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mengidentifikasi warna primer/sekunder dan pola irama sederhana."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Mengidentifikasi warna primer/sekunder dan pola irama sederhana.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Seni dan Budaya (SB.A.1.a):", "pernyataan": ["Topik 'Unsur Garis, Warna & Pola Irama' dipelajari pada Semester 1.", "Topik Unsur Garis, Warna & Pola Irama mendukung pencapaian SB.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Unsur Garis, Warna & Pola Irama' (SB.A.1.a):", "opsi": ["Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Merah + Kuning = Oranye | Kuning + Biru = Hijau | Merah + Biru = Ungu. dan (C) Mengidentifikasi warna primer/sekunder dan pola irama sederhana.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Unsur Garis, Warna & Pola Irama'?", "opsi": ["Menguasai indikator: Mengelompokkan benda berdasar warna dan menirukan ketukan irama.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mengidentifikasi warna primer/sekunder dan pola irama sederhana.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Unsur Garis, Warna & Pola Irama diarahkan pada penguasaan IPK (Mengelompokkan benda berdasar warna dan menirukan ketukan irama.) dan TP (Mengidentifikasi warna primer/sekunder dan pola irama sederhana.)."}]}, {"sem": 1, "mapel": "Bahasa Inggris", "kode_ipk": "ING.A.1.a", "topik": "Greetings & Self-Introduction", "tp": "Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "ipk": "Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar.", "materi_html": "<p>Kita menyapa teman atau guru sesuai waktu: 'Good morning' (pagi), 'Good afternoon' (siang/sore), dan memperkenalkan diri dengan 'My name is ...'.</p>", "poin": ["Good morning = Selamat pagi | Thank you = Terima kasih."], "svg": "", "soal": [{"type": "pg", "tanya": "Saat bertemu guru di pagi hari pukul 07.00, kita mengucapkan ...", "opsi": ["Good night", "Good morning", "Good bye", "See you"], "benar": 1, "bahas": "'Good morning' diucapkan untuk menyapa di pagi hari.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK ING.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Greetings & Self-Introduction' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (ING.A.1.a) menuntut siswa mampu: Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar."}, {"type": "pg", "tanya": "Dalam penerapan 'Greetings & Self-Introduction', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Greetings & Self-Introduction, prinsip penting yang berlaku adalah: Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Greetings & Self-Introduction' adalah ...", "opsi": ["Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris."}, {"type": "pg", "tanya": "[Greetings & Self-Introduction] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Good morning = Selamat pagi | Thank you = Terima kasih.", "Greetings & Self-Introduction tidak berkaitan dengan kompetensi ING.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Greetings & Self-Introduction: Good morning = Selamat pagi | Thank you = Terima kasih."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Greetings & Self-Introduction' berikut:", "pernyataan": ["Good morning = Selamat pagi | Thank you = Terima kasih.", "Materi 'Greetings & Self-Introduction' tidak memiliki hubungan dengan IPK ING.A.1.a.", "Salah satu target belajarnya adalah: Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK ING.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung ING.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Greetings & Self-Introduction' berikut:", "pernyataan": ["Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Bahasa Inggris (ING.A.1.a):", "pernyataan": ["Topik 'Greetings & Self-Introduction' dipelajari pada Semester 1.", "Topik Greetings & Self-Introduction mendukung pencapaian ING.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Greetings & Self-Introduction' (ING.A.1.a):", "opsi": ["Good morning = Selamat pagi | Thank you = Terima kasih.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Good morning = Selamat pagi | Thank you = Terima kasih. dan (C) Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Greetings & Self-Introduction'?", "opsi": ["Menguasai indikator: Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Greetings & Self-Introduction diarahkan pada penguasaan IPK (Mengucapkan salam dan menyebutkan nama diri dengan pelafalan wajar.) dan TP (Merespons sapaan dan perkenalan diri singkat dalam bahasa Inggris.)."}], "authentic_text": "<strong>Greeting Dialogue (Standard English)</strong><br/><em>A: 'Good morning! My name is Beni. What is your name?'<br/>B: 'Good morning, Beni! My name is Siti. Nice to meet you.'</em>", "authentic_source": "British Council LearnEnglish Kids / Kemendikdasmen English Grade 2"}, {"sem": 1, "mapel": "Muatan Lokal", "kode_ipk": "MULOK.A.1.a", "topik": "Sapaan & Kosakata Harian Daerah", "tp": "Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "ipk": "Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua.", "materi_html": "<p>Mengenal sapaan dan kosakata sehari-hari dalam bahasa daerah membantu anak berkomunikasi akrab dan sopan dengan keluarga serta tetangga.</p>", "poin": ["Ucapkan salam dan permisi dengan bahasa daerah yang santun."], "svg": "", "soal": [{"type": "pg", "tanya": "Ketika lewat di depan orang tua atau guru, sikap yang baik adalah ...", "opsi": ["Berlari cepat tanpa bicara", "Menunduk sopan dan mengucapkan permisi", "Berteriak keras", "Mendorong orang lain"], "benar": 1, "bahas": "Menunduk dan mengucapkan permisi menunjukkan tata krama yang baik.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK MULOK.A.1.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Sapaan & Kosakata Harian Daerah' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (MULOK.A.1.a) menuntut siswa mampu: Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua."}, {"type": "pg", "tanya": "Dalam penerapan 'Sapaan & Kosakata Harian Daerah', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Sapaan & Kosakata Harian Daerah, prinsip penting yang berlaku adalah: Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Sapaan & Kosakata Harian Daerah' adalah ...", "opsi": ["Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah."}, {"type": "pg", "tanya": "[Sapaan & Kosakata Harian Daerah] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Ucapkan salam dan permisi dengan bahasa daerah yang santun.", "Sapaan & Kosakata Harian Daerah tidak berkaitan dengan kompetensi MULOK.A.1.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Sapaan & Kosakata Harian Daerah: Ucapkan salam dan permisi dengan bahasa daerah yang santun."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Sapaan & Kosakata Harian Daerah' berikut:", "pernyataan": ["Ucapkan salam dan permisi dengan bahasa daerah yang santun.", "Materi 'Sapaan & Kosakata Harian Daerah' tidak memiliki hubungan dengan IPK MULOK.A.1.a.", "Salah satu target belajarnya adalah: Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MULOK.A.1.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MULOK.A.1.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Sapaan & Kosakata Harian Daerah' berikut:", "pernyataan": ["Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Muatan Lokal (MULOK.A.1.a):", "pernyataan": ["Topik 'Sapaan & Kosakata Harian Daerah' dipelajari pada Semester 1.", "Topik Sapaan & Kosakata Harian Daerah mendukung pencapaian MULOK.A.1.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 1. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Sapaan & Kosakata Harian Daerah' (MULOK.A.1.a):", "opsi": ["Ucapkan salam dan permisi dengan bahasa daerah yang santun.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Ucapkan salam dan permisi dengan bahasa daerah yang santun. dan (C) Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Sapaan & Kosakata Harian Daerah'?", "opsi": ["Menguasai indikator: Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Sapaan & Kosakata Harian Daerah diarahkan pada penguasaan IPK (Menggunakan kata sapaan bahasa daerah kepada guru dan orang tua.) dan TP (Mengucapkan sapaan dan kosakata benda sekitar dalam bahasa daerah.)."}], "authentic_text": "<strong>Unggah-Ungguh Basa Jawa (Krama Inggil Dasar)</strong><br/><em>'Sugeng enjang, Bu Guru. Nyuwun pangapunten, kula badhe mlebet kelas.'</em><br/><small>(Selamat pagi, Bu Guru. Mohon maaf, saya izin masuk kelas.)</small>", "authentic_source": "Pepak Basa Jawa & Kurikulum Muatan Lokal Bahasa Jawa SD (Dinas Pendidikan)"}, {"sem": 2, "mapel": "Matematika", "kode_ipk": "MTK.2.3.a", "topik": "Pecahan Sederhana (1/2, 1/3, 1/4)", "tp": "Mengenal pecahan sederhana (1/2, 1/3, 1/4).", "ipk": "Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar.", "materi_html": "<p>Pecahan menunjukkan bagian dari satu benda utuh yang dibagi sama besar. Jika 1 kue dibagi 2 bagian sama besar, tiap bagian bernilai 1/2 (setengah). Jika dibagi 4 sama besar, tiap bagian bernilai 1/4 (seperempat).</p>", "poin": ["Semua potongan pecahan harus sama besar!", "Angka di atas disebut pembilang, di bawah disebut penyebut."], "svg": "<svg viewBox=\"0 0 300 155\" width=\"285\" height=\"145\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"300\" height=\"155\" fill=\"#ffffff\" rx=\"8\"/>\n  <text x=\"20\" y=\"24\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Visualisasi Pecahan</text>\n  <rect x=\"20\" y=\"38\" width=\"120\" height=\"32\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\"/>\n  <rect x=\"140\" y=\"38\" width=\"120\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e3a8a\"/>\n  <text x=\"268\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">1/2</text>\n  <rect x=\"20\" y=\"88\" width=\"60\" height=\"32\" fill=\"#0f766e\" stroke=\"#134e4a\"/>\n  <rect x=\"80\" y=\"88\" width=\"60\" height=\"32\" fill=\"#0f766e\" stroke=\"#134e4a\"/>\n  <rect x=\"140\" y=\"88\" width=\"60\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#134e4a\"/>\n  <rect x=\"200\" y=\"88\" width=\"60\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#134e4a\"/>\n  <text x=\"268\" y=\"108\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">2/4</text>\n  <text x=\"20\" y=\"142\" font-size=\"11\" fill=\"#334155\">1/2 senilai dengan 2/4 (0,5 atau 50%)</text>\n</svg>", "illus_caption": "Bagian yang diarsir menunjukkan nilai pecahan.", "soal": [{"type": "pg", "tanya": "Sebuah semangka dipotong menjadi 4 bagian sama besar. Satu potong semangka bernilai ...", "opsi": ["1/2", "1/3", "1/4", "4/1"], "benar": 2, "bahas": "1 bagian dari 4 bagian sama besar bernilai 1/4.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK MTK.2.3.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Pecahan Sederhana (1/2, 1/3, 1/4)' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (MTK.2.3.a) menuntut siswa mampu: Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar."}, {"type": "pg", "tanya": "Dalam penerapan 'Pecahan Sederhana (1/2, 1/3, 1/4)', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Angka di atas disebut pembilang, di bawah disebut penyebut.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Pecahan Sederhana (1/2, 1/3, 1/4), prinsip penting yang berlaku adalah: Angka di atas disebut pembilang, di bawah disebut penyebut."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Pecahan Sederhana (1/2, 1/3, 1/4)' adalah ...", "opsi": ["Mengenal pecahan sederhana (1/2, 1/3, 1/4).", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mengenal pecahan sederhana (1/2, 1/3, 1/4)."}, {"type": "pg", "tanya": "[Pecahan Sederhana (1/2, 1/3, 1/4)] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Semua potongan pecahan harus sama besar!", "Pecahan Sederhana (1/2, 1/3, 1/4) tidak berkaitan dengan kompetensi MTK.2.3.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Pecahan Sederhana (1/2, 1/3, 1/4): Semua potongan pecahan harus sama besar!"}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Pecahan Sederhana (1/2, 1/3, 1/4)' berikut:", "pernyataan": ["Semua potongan pecahan harus sama besar!", "Materi 'Pecahan Sederhana (1/2, 1/3, 1/4)' tidak memiliki hubungan dengan IPK MTK.2.3.a.", "Salah satu target belajarnya adalah: Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MTK.2.3.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MTK.2.3.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Pecahan Sederhana (1/2, 1/3, 1/4)' berikut:", "pernyataan": ["Angka di atas disebut pembilang, di bawah disebut penyebut.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mengenal pecahan sederhana (1/2, 1/3, 1/4)."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Angka di atas disebut pembilang, di bawah disebut penyebut.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Matematika (MTK.2.3.a):", "pernyataan": ["Topik 'Pecahan Sederhana (1/2, 1/3, 1/4)' dipelajari pada Semester 2.", "Topik Pecahan Sederhana (1/2, 1/3, 1/4) mendukung pencapaian MTK.2.3.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Pecahan Sederhana (1/2, 1/3, 1/4)' (MTK.2.3.a):", "opsi": ["Semua potongan pecahan harus sama besar!", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Angka di atas disebut pembilang, di bawah disebut penyebut.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Semua potongan pecahan harus sama besar! dan (C) Angka di atas disebut pembilang, di bawah disebut penyebut.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Pecahan Sederhana (1/2, 1/3, 1/4)'?", "opsi": ["Menguasai indikator: Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mengenal pecahan sederhana (1/2, 1/3, 1/4).", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Pecahan Sederhana (1/2, 1/3, 1/4) diarahkan pada penguasaan IPK (Menunjukkan pecahan 1/2, 1/3, dan 1/4 melalui arsiran bangun datar.) dan TP (Mengenal pecahan sederhana (1/2, 1/3, 1/4).)."}]}, {"sem": 2, "mapel": "Matematika", "kode_ipk": "MTK.2.3.b", "topik": "Alat Ukur Baku (cm, m, kg, jam)", "tp": "Menggunakan alat ukur panjang, berat, dan waktu baku.", "ipk": "Mengukur panjang benda dengan penggaris dan membaca jam.", "materi_html": "<p>Penggaris mengukur panjang dalam sentimeter (cm), meteran mengukur dalam meter (m), timbangan mengukur berat dalam gram/kilogram (g/kg), dan jam mengukur waktu.</p>", "poin": ["1 meter = 100 sentimeter (cm).", "Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit."], "svg": "<svg viewBox=\"0 0 300 175\" width=\"280\" height=\"165\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"300\" height=\"175\" fill=\"#ffffff\" rx=\"8\"/>\n  <circle cx=\"85\" cy=\"82\" r=\"52\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <text x=\"80\" y=\"42\" font-size=\"10\" font-weight=\"bold\">12</text>\n  <text x=\"122\" y=\"86\" font-size=\"10\" font-weight=\"bold\">3</text>\n  <text x=\"82\" y=\"128\" font-size=\"10\" font-weight=\"bold\">6</text>\n  <text x=\"40\" y=\"86\" font-size=\"10\" font-weight=\"bold\">9</text>\n  <line x1=\"85\" y1=\"82\" x2=\"85\" y2=\"48\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <line x1=\"85\" y1=\"82\" x2=\"115\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <text x=\"48\" y=\"156\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Pukul 03.00</text>\n  <rect x=\"165\" y=\"68\" width=\"115\" height=\"28\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <line x1=\"185\" y1=\"68\" x2=\"185\" y2=\"78\" stroke=\"#b45309\"/>\n  <line x1=\"205\" y1=\"68\" x2=\"205\" y2=\"78\" stroke=\"#b45309\"/>\n  <line x1=\"225\" y1=\"68\" x2=\"225\" y2=\"78\" stroke=\"#b45309\"/>\n  <line x1=\"245\" y1=\"68\" x2=\"245\" y2=\"78\" stroke=\"#b45309\"/>\n  <text x=\"172\" y=\"114\" font-size=\"10\" fill=\"#92400e\">Penggaris (cm / m)</text>\n</svg>", "illus_caption": "Membaca jam analog (pukul 03.00) dan penggaris.", "soal": [{"type": "pg", "tanya": "Panjang pita Ani 2 meter. Panjang pita Ani dalam sentimeter adalah ...", "opsi": ["20 cm", "100 cm", "200 cm", "2.000 cm"], "benar": 2, "bahas": "1 meter = 100 cm, maka 2 meter = 2 × 100 = 200 cm.", "svg": ""}, {"type": "pg", "tanya": "Jarum pendek menunjuk angka 3 dan jarum panjang menunjuk angka 12. Sekarang pukul ...", "opsi": ["03.00", "12.03", "03.12", "06.00"], "benar": 0, "bahas": "Jarum panjang di 12 menandakan menit 00, jarum pendek di 3 menandakan pukul 03.00.", "svg": ""}, {"type": "pg", "tanya": "Dalam penerapan 'Alat Ukur Baku (cm, m, kg, jam)', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Alat Ukur Baku (cm, m, kg, jam), prinsip penting yang berlaku adalah: Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Alat Ukur Baku (cm, m, kg, jam)' adalah ...", "opsi": ["Menggunakan alat ukur panjang, berat, dan waktu baku.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menggunakan alat ukur panjang, berat, dan waktu baku."}, {"type": "pg", "tanya": "[Alat Ukur Baku (cm, m, kg, jam)] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["1 meter = 100 sentimeter (cm).", "Alat Ukur Baku (cm, m, kg, jam) tidak berkaitan dengan kompetensi MTK.2.3.b.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Alat Ukur Baku (cm, m, kg, jam): 1 meter = 100 sentimeter (cm)."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Alat Ukur Baku (cm, m, kg, jam)' berikut:", "pernyataan": ["1 meter = 100 sentimeter (cm).", "Materi 'Alat Ukur Baku (cm, m, kg, jam)' tidak memiliki hubungan dengan IPK MTK.2.3.b.", "Salah satu target belajarnya adalah: Mengukur panjang benda dengan penggaris dan membaca jam."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MTK.2.3.b, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MTK.2.3.b."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Alat Ukur Baku (cm, m, kg, jam)' berikut:", "pernyataan": ["Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menggunakan alat ukur panjang, berat, dan waktu baku."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Matematika (MTK.2.3.b):", "pernyataan": ["Topik 'Alat Ukur Baku (cm, m, kg, jam)' dipelajari pada Semester 2.", "Topik Alat Ukur Baku (cm, m, kg, jam) mendukung pencapaian MTK.2.3.b.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Alat Ukur Baku (cm, m, kg, jam)' (MTK.2.3.b):", "opsi": ["1 meter = 100 sentimeter (cm).", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) 1 meter = 100 sentimeter (cm). dan (C) Jarum pendek pada jam menunjukkan jam, jarum panjang menunjukkan menit.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Alat Ukur Baku (cm, m, kg, jam)'?", "opsi": ["Menguasai indikator: Mengukur panjang benda dengan penggaris dan membaca jam.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menggunakan alat ukur panjang, berat, dan waktu baku.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Alat Ukur Baku (cm, m, kg, jam) diarahkan pada penguasaan IPK (Mengukur panjang benda dengan penggaris dan membaca jam.) dan TP (Menggunakan alat ukur panjang, berat, dan waktu baku.)."}]}, {"sem": 2, "mapel": "Bahasa Indonesia", "kode_ipk": "BI.A.2.a", "topik": "Huruf Kapital, Tanda Titik & Kalimat Tanggapan", "tp": "Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "ipk": "Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama.", "materi_html": "<p>Huruf kapital (huruf besar) dipakai pada huruf pertama awal kalimat, nama orang, nama hari, dan nama bulan. Kalimat berita diakhiri tanda titik (.).</p>", "poin": ["Contoh benar: 'Hari Senin, Budi pergi ke sekolah.'"], "svg": "", "soal": [{"type": "pg", "tanya": "Penulisan kalimat dengan huruf kapital yang benar adalah ...", "opsi": ["beni bermain bola di taman.", "Beni bermain bola di Taman.", "Beni bermain bola di taman.", "beni Bermain Bola Di Taman."], "benar": 2, "bahas": "Huruf kapital dipakai di awal kalimat dan nama orang ('Beni').", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK BI.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (BI.A.2.a) menuntut siswa mampu: Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama."}, {"type": "pg", "tanya": "Dalam penerapan 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Huruf Kapital, Tanda Titik & Kalimat Tanggapan, prinsip penting yang berlaku adalah: Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' adalah ...", "opsi": ["Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik."}, {"type": "pg", "tanya": "[Huruf Kapital, Tanda Titik & Kalimat Tanggapan] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Contoh benar: 'Hari Senin, Budi pergi ke sekolah.'", "Huruf Kapital, Tanda Titik & Kalimat Tanggapan tidak berkaitan dengan kompetensi BI.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Huruf Kapital, Tanda Titik & Kalimat Tanggapan: Contoh benar: 'Hari Senin, Budi pergi ke sekolah.'"}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' berikut:", "pernyataan": ["Contoh benar: 'Hari Senin, Budi pergi ke sekolah.'", "Materi 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' tidak memiliki hubungan dengan IPK BI.A.2.a.", "Salah satu target belajarnya adalah: Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK BI.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung BI.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' berikut:", "pernyataan": ["Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Bahasa Indonesia (BI.A.2.a):", "pernyataan": ["Topik 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' dipelajari pada Semester 2.", "Topik Huruf Kapital, Tanda Titik & Kalimat Tanggapan mendukung pencapaian BI.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan' (BI.A.2.a):", "opsi": ["Contoh benar: 'Hari Senin, Budi pergi ke sekolah.'", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Contoh benar: 'Hari Senin, Budi pergi ke sekolah.' dan (C) Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Huruf Kapital, Tanda Titik & Kalimat Tanggapan'?", "opsi": ["Menguasai indikator: Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Huruf Kapital, Tanda Titik & Kalimat Tanggapan diarahkan pada penguasaan IPK (Menyusun 3-5 kalimat sederhana menggunakan huruf kapital di awal kalimat dan nama.) dan TP (Menulis kalimat pengalaman diri menggunakan huruf kapital dan tanda titik.)."}], "authentic_text": "<strong>Teks Pengamatan Sederhana</strong><br/><em>Setiap hari Senin pagi, siswa SD melaksanakan upacara bendera di halaman sekolah dengan tertib.</em>", "authentic_source": "Pedoman Umum Ejaan Bahasa Indonesia / EYD V (Badan Pengembangan dan Pembinaan Bahasa)"}, {"sem": 2, "mapel": "Pendidikan Pancasila", "kode_ipk": "PP.A.2.a", "topik": "Aturan Rumah & Tata Tertib Sekolah", "tp": "Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "ipk": "Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas.", "materi_html": "<p>Aturan dibuat agar kegiatan di rumah dan sekolah berjalan tertib, aman, dan nyaman untuk semua orang.</p>", "poin": ["Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar."], "svg": "", "soal": [{"type": "pg", "tanya": "Perilaku yang sesuai dengan tata tertib kelas adalah ...", "opsi": ["Berteriak saat guru menjelaskan", "Membuang sampah ke tempat sampah", "Mencoret-coret meja kelas", "Datang terlambat"], "benar": 1, "bahas": "Membuang sampah pada tempatnya menjaga kebersihan dan ketertiban kelas.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PP.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Aturan Rumah & Tata Tertib Sekolah' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PP.A.2.a) menuntut siswa mampu: Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas."}, {"type": "pg", "tanya": "Dalam penerapan 'Aturan Rumah & Tata Tertib Sekolah', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Aturan Rumah & Tata Tertib Sekolah, prinsip penting yang berlaku adalah: Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Aturan Rumah & Tata Tertib Sekolah' adalah ...", "opsi": ["Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas."}, {"type": "pg", "tanya": "[Aturan Rumah & Tata Tertib Sekolah] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar.", "Aturan Rumah & Tata Tertib Sekolah tidak berkaitan dengan kompetensi PP.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Aturan Rumah & Tata Tertib Sekolah: Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Aturan Rumah & Tata Tertib Sekolah' berikut:", "pernyataan": ["Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar.", "Materi 'Aturan Rumah & Tata Tertib Sekolah' tidak memiliki hubungan dengan IPK PP.A.2.a.", "Salah satu target belajarnya adalah: Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PP.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PP.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Aturan Rumah & Tata Tertib Sekolah' berikut:", "pernyataan": ["Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Pendidikan Pancasila (PP.A.2.a):", "pernyataan": ["Topik 'Aturan Rumah & Tata Tertib Sekolah' dipelajari pada Semester 2.", "Topik Aturan Rumah & Tata Tertib Sekolah mendukung pencapaian PP.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Aturan Rumah & Tata Tertib Sekolah' (PP.A.2.a):", "opsi": ["Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Datang tepat waktu, membuang sampah di tempatnya, dan mendengarkan guru saat belajar. dan (C) Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Aturan Rumah & Tata Tertib Sekolah'?", "opsi": ["Menguasai indikator: Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Aturan Rumah & Tata Tertib Sekolah diarahkan pada penguasaan IPK (Membedakan perilaku yang sesuai dan tidak sesuai dengan aturan kelas.) dan TP (Menunjukkan sikap patuh terhadap aturan di rumah dan tata tertib kelas.)."}]}, {"sem": 2, "mapel": "Pendidikan Agama dan Budi Pekerti", "kode_ipk": "PAI.A.2.a", "topik": "Rukun Iman & Perilaku Jujur/Santun", "tp": "Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "ipk": "Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah.", "materi_html": "<p>Anak yang jujur selalu berkata sesuai kenyataan dan tidak berbohong. Menghormati orang tua dan guru membuat hati tenang dan disayang banyak orang.</p>", "poin": ["Jujur berarti berkata dan berbuat apa adanya tanpa menipu."], "svg": "", "soal": [{"type": "pg", "tanya": "Saat tidak sengaja menjatuhkan gelas di rumah, sikap anak yang jujur adalah ...", "opsi": ["Menyalahkan adik", "Mengaku kepada ibu dan meminta maaf", "Menyembunyikan pecahannya", "Diam saja lalu pergi"], "benar": 1, "bahas": "Mengakui kesalahan dan meminta maaf adalah wujud sikap jujur dan berani.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PAI.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Rukun Iman & Perilaku Jujur/Santun' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PAI.A.2.a) menuntut siswa mampu: Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah."}, {"type": "pg", "tanya": "Dalam penerapan 'Rukun Iman & Perilaku Jujur/Santun', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Rukun Iman & Perilaku Jujur/Santun, prinsip penting yang berlaku adalah: Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Rukun Iman & Perilaku Jujur/Santun' adalah ...", "opsi": ["Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru."}, {"type": "pg", "tanya": "[Rukun Iman & Perilaku Jujur/Santun] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Jujur berarti berkata dan berbuat apa adanya tanpa menipu.", "Rukun Iman & Perilaku Jujur/Santun tidak berkaitan dengan kompetensi PAI.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Rukun Iman & Perilaku Jujur/Santun: Jujur berarti berkata dan berbuat apa adanya tanpa menipu."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Rukun Iman & Perilaku Jujur/Santun' berikut:", "pernyataan": ["Jujur berarti berkata dan berbuat apa adanya tanpa menipu.", "Materi 'Rukun Iman & Perilaku Jujur/Santun' tidak memiliki hubungan dengan IPK PAI.A.2.a.", "Salah satu target belajarnya adalah: Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PAI.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PAI.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Rukun Iman & Perilaku Jujur/Santun' berikut:", "pernyataan": ["Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Pendidikan Agama dan Budi Pekerti (PAI.A.2.a):", "pernyataan": ["Topik 'Rukun Iman & Perilaku Jujur/Santun' dipelajari pada Semester 2.", "Topik Rukun Iman & Perilaku Jujur/Santun mendukung pencapaian PAI.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Rukun Iman & Perilaku Jujur/Santun' (PAI.A.2.a):", "opsi": ["Jujur berarti berkata dan berbuat apa adanya tanpa menipu.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Jujur berarti berkata dan berbuat apa adanya tanpa menipu. dan (C) Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Rukun Iman & Perilaku Jujur/Santun'?", "opsi": ["Menguasai indikator: Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Rukun Iman & Perilaku Jujur/Santun diarahkan pada penguasaan IPK (Mencontohkan ucapan dan tindakan jujur serta santun di rumah dan sekolah.) dan TP (Menunjukkan perilaku jujur, santun, dan hormat kepada orang tua/guru.)."}]}, {"sem": 2, "mapel": "PJOK", "kode_ipk": "PJOK.A.2.a", "topik": "Gerak Manipulatif & Kebersihan Diri", "tp": "Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "ipk": "Melakukan lempar tangkap bola berpasangan dengan koordinasi baik.", "materi_html": "<p>Gerak manipulatif menggunakan alat seperti melempar, menangkap, dan menendang bola. Setelah bermain, cuci tangan dan kaki agar kuman tidak masuk ke tubuh.</p>", "poin": ["Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain."], "svg": "", "soal": [{"type": "pg", "tanya": "Contoh gerak manipulatif yang menggunakan alat adalah ...", "opsi": ["Berjalan di garis lurus", "Melempar dan menangkap bola", "Berdiri satu kaki", "Membungkukkan badan"], "benar": 1, "bahas": "Melempar dan menangkap bola melibatkan penguasaan benda/alat.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK PJOK.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Gerak Manipulatif & Kebersihan Diri' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Melakukan lempar tangkap bola berpasangan dengan koordinasi baik.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (PJOK.A.2.a) menuntut siswa mampu: Melakukan lempar tangkap bola berpasangan dengan koordinasi baik."}, {"type": "pg", "tanya": "Dalam penerapan 'Gerak Manipulatif & Kebersihan Diri', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Gerak Manipulatif & Kebersihan Diri, prinsip penting yang berlaku adalah: Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Gerak Manipulatif & Kebersihan Diri' adalah ...", "opsi": ["Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri."}, {"type": "pg", "tanya": "[Gerak Manipulatif & Kebersihan Diri] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain.", "Gerak Manipulatif & Kebersihan Diri tidak berkaitan dengan kompetensi PJOK.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Gerak Manipulatif & Kebersihan Diri: Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Gerak Manipulatif & Kebersihan Diri' berikut:", "pernyataan": ["Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain.", "Materi 'Gerak Manipulatif & Kebersihan Diri' tidak memiliki hubungan dengan IPK PJOK.A.2.a.", "Salah satu target belajarnya adalah: Melakukan lempar tangkap bola berpasangan dengan koordinasi baik."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK PJOK.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung PJOK.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Gerak Manipulatif & Kebersihan Diri' berikut:", "pernyataan": ["Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran PJOK (PJOK.A.2.a):", "pernyataan": ["Topik 'Gerak Manipulatif & Kebersihan Diri' dipelajari pada Semester 2.", "Topik Gerak Manipulatif & Kebersihan Diri mendukung pencapaian PJOK.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Gerak Manipulatif & Kebersihan Diri' (PJOK.A.2.a):", "opsi": ["Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Cuci tangan memakai sabun dan air mengalir sebelum makan dan sesudah bermain. dan (C) Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Gerak Manipulatif & Kebersihan Diri'?", "opsi": ["Menguasai indikator: Melakukan lempar tangkap bola berpasangan dengan koordinasi baik.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Gerak Manipulatif & Kebersihan Diri diarahkan pada penguasaan IPK (Melakukan lempar tangkap bola berpasangan dengan koordinasi baik.) dan TP (Mempraktikkan gerak melempar-menangkap bola dan menjaga kebersihan diri.)."}]}, {"sem": 2, "mapel": "Seni dan Budaya", "kode_ipk": "SB.A.2.a", "topik": "Kolase, Gambar Ekspresif & Lagu Anak", "tp": "Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "ipk": "Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo.", "materi_html": "<p>Kolase dibuat dengan menempelkan potongan kertas, daun kering, atau biji-bijian pada pola gambar. Bernyanyi lagu anak memperhatikan tempo (cepat/lambat ketukan).</p>", "poin": ["Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah."], "svg": "", "soal": [{"type": "pg", "tanya": "Karya seni rupa yang dibuat dengan cara menempelkan potongan kertas atau daun kering pada gambar disebut ...", "opsi": ["Patung", "Kolase", "Anyaman", "Batik"], "benar": 1, "bahas": "Kolase adalah karya tempel dari potongan bahan kertas, kain, atau daun.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK SB.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Kolase, Gambar Ekspresif & Lagu Anak' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (SB.A.2.a) menuntut siswa mampu: Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo."}, {"type": "pg", "tanya": "Dalam penerapan 'Kolase, Gambar Ekspresif & Lagu Anak', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Kolase, Gambar Ekspresif & Lagu Anak, prinsip penting yang berlaku adalah: Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Kolase, Gambar Ekspresif & Lagu Anak' adalah ...", "opsi": ["Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo."}, {"type": "pg", "tanya": "[Kolase, Gambar Ekspresif & Lagu Anak] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah.", "Kolase, Gambar Ekspresif & Lagu Anak tidak berkaitan dengan kompetensi SB.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Kolase, Gambar Ekspresif & Lagu Anak: Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Kolase, Gambar Ekspresif & Lagu Anak' berikut:", "pernyataan": ["Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah.", "Materi 'Kolase, Gambar Ekspresif & Lagu Anak' tidak memiliki hubungan dengan IPK SB.A.2.a.", "Salah satu target belajarnya adalah: Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK SB.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung SB.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Kolase, Gambar Ekspresif & Lagu Anak' berikut:", "pernyataan": ["Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Seni dan Budaya (SB.A.2.a):", "pernyataan": ["Topik 'Kolase, Gambar Ekspresif & Lagu Anak' dipelajari pada Semester 2.", "Topik Kolase, Gambar Ekspresif & Lagu Anak mendukung pencapaian SB.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Kolase, Gambar Ekspresif & Lagu Anak' (SB.A.2.a):", "opsi": ["Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Kolase memadukan bahan tempel menjadi gambar yang rapi dan indah. dan (C) Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Kolase, Gambar Ekspresif & Lagu Anak'?", "opsi": ["Menguasai indikator: Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Kolase, Gambar Ekspresif & Lagu Anak diarahkan pada penguasaan IPK (Menghasilkan gambar ekspresif atau menyanyikan lagu anak sesuai tempo.) dan TP (Membuat karya kolase/gambar atau menyanyikan lagu anak sesuai tempo.)."}]}, {"sem": 2, "mapel": "Bahasa Inggris", "kode_ipk": "ING.A.2.a", "topik": "Classroom Objects, Colors & Numbers", "tp": "Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "ipk": "Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris.", "materi_html": "<p>Benda di kelas dalam bahasa Inggris: book (buku), pencil (pensil), bag (tas), table (meja), chair (kursi), whiteboard (papan tulis), ruler (penggaris), eraser (penghapus).</p>", "poin": ["Red = merah | Blue = biru | Yellow = kuning | Green = hijau."], "svg": "", "soal": [{"type": "pg", "tanya": "Bahasa Inggris dari 'buku' dan 'pensil' adalah ...", "opsi": ["Bag and table", "Book and pencil", "Chair and ruler", "Pen and eraser"], "benar": 1, "bahas": "Book berarti buku dan pencil berarti pensil.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK ING.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Classroom Objects, Colors & Numbers' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (ING.A.2.a) menuntut siswa mampu: Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris."}, {"type": "pg", "tanya": "Dalam penerapan 'Classroom Objects, Colors & Numbers', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Classroom Objects, Colors & Numbers, prinsip penting yang berlaku adalah: Menyebutkan nama benda di kelas, warna, dan instruksi sederhana."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Classroom Objects, Colors & Numbers' adalah ...", "opsi": ["Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menyebutkan nama benda di kelas, warna, dan instruksi sederhana."}, {"type": "pg", "tanya": "[Classroom Objects, Colors & Numbers] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Red = merah | Blue = biru | Yellow = kuning | Green = hijau.", "Classroom Objects, Colors & Numbers tidak berkaitan dengan kompetensi ING.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Classroom Objects, Colors & Numbers: Red = merah | Blue = biru | Yellow = kuning | Green = hijau."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Classroom Objects, Colors & Numbers' berikut:", "pernyataan": ["Red = merah | Blue = biru | Yellow = kuning | Green = hijau.", "Materi 'Classroom Objects, Colors & Numbers' tidak memiliki hubungan dengan IPK ING.A.2.a.", "Salah satu target belajarnya adalah: Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK ING.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung ING.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Classroom Objects, Colors & Numbers' berikut:", "pernyataan": ["Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menyebutkan nama benda di kelas, warna, dan instruksi sederhana."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Bahasa Inggris (ING.A.2.a):", "pernyataan": ["Topik 'Classroom Objects, Colors & Numbers' dipelajari pada Semester 2.", "Topik Classroom Objects, Colors & Numbers mendukung pencapaian ING.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Classroom Objects, Colors & Numbers' (ING.A.2.a):", "opsi": ["Red = merah | Blue = biru | Yellow = kuning | Green = hijau.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Red = merah | Blue = biru | Yellow = kuning | Green = hijau. dan (C) Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Classroom Objects, Colors & Numbers'?", "opsi": ["Menguasai indikator: Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Classroom Objects, Colors & Numbers diarahkan pada penguasaan IPK (Menunjuk dan menyebutkan minimal 8 benda di kelas dalam bahasa Inggris.) dan TP (Menyebutkan nama benda di kelas, warna, dan instruksi sederhana.)."}], "authentic_text": "<strong>Classroom Objects Song (Traditional)</strong><br/><em>One, two, three, four, five, once I caught a fish alive. Six, seven, eight, nine, ten, then I let it go again.</em>", "authentic_source": "British Council LearnEnglish Kids (Traditional Nursery Rhyme)"}, {"sem": 2, "mapel": "Muatan Lokal", "kode_ipk": "MULOK.A.2.a", "topik": "Lagu Anak Daerah & Tata Krama Lokal", "tp": "Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "ipk": "Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai.", "materi_html": "<p>Lagu anak daerah (seperti Gundul-Gundul Pacul, Cublak-Cublak Suweng, Ampar-Ampar Pisang) biasanya dinyanyikan sambil bermain bersama teman dengan gembira.</p>", "poin": ["Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman."], "svg": "", "soal": [{"type": "pg", "tanya": "Menyanyikan lagu anak daerah bersama teman saat bermain melatih sikap ...", "opsi": ["Bermusuhan", "Kebersamaan dan kerukunan", "Kesombongan", "Bermalas-malasan"], "benar": 1, "bahas": "Permainan dan lagu daerah menumbuhkan kerukunan dan kerja sama.", "svg": ""}, {"type": "pg", "tanya": "Berdasarkan IPK MULOK.A.2.a, fokus kompetensi yang harus dikuasai siswa pada topik 'Lagu Anak Daerah & Tata Krama Lokal' adalah ...", "opsi": ["Menghafal definisi tanpa memahami penerapannya", "Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai.", "Mengabaikan langkah penyelesaian sistematis", "Menghindari latihan soal kontekstual"], "benar": 1, "bahas": "Indikator Pencapaian Kompetensi (MULOK.A.2.a) menuntut siswa mampu: Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai."}, {"type": "pg", "tanya": "Dalam penerapan 'Lagu Anak Daerah & Tata Krama Lokal', hal penting yang perlu diperhatikan adalah ...", "opsi": ["Mengubah konsep dasar secara acak", "Melewatkan tahap verifikasi hasil", "Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "Tidak menggunakan kaidah yang berlaku"], "benar": 2, "bahas": "Pada materi Lagu Anak Daerah & Tata Krama Lokal, prinsip penting yang berlaku adalah: Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah."}, {"type": "pg", "tanya": "Tujuan Pembelajaran (TP) yang didukung langsung oleh penguasaan materi 'Lagu Anak Daerah & Tata Krama Lokal' adalah ...", "opsi": ["Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "Mengurangi pemahaman konsep dasar mata pelajaran", "Menghapus keterkaitan antar-elemen kurikulum", "Membatasi penerapan ilmu di kehidupan nyata"], "benar": 0, "bahas": "Materi ini dirancang untuk mencapai TP: Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah."}, {"type": "pg", "tanya": "[Lagu Anak Daerah & Tata Krama Lokal] Manakah pernyataan yang PALING TEPAT sesuai konsep utama materi ini?", "opsi": ["Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman.", "Lagu Anak Daerah & Tata Krama Lokal tidak berkaitan dengan kompetensi MULOK.A.2.a.", "Konsep ini hanya berlaku tanpa memperhatikan aturan dasar.", "Semua jawaban di atas tidak relevan dengan pembelajaran."], "benar": 0, "bahas": "Sesuai konsep kunci Lagu Anak Daerah & Tata Krama Lokal: Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman."}, {"type": "pgk", "tanya": "Tentukan Benar atau Salah untuk setiap pernyataan mengenai 'Lagu Anak Daerah & Tata Krama Lokal' berikut:", "pernyataan": ["Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman.", "Materi 'Lagu Anak Daerah & Tata Krama Lokal' tidak memiliki hubungan dengan IPK MULOK.A.2.a.", "Salah satu target belajarnya adalah: Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai."], "kunci": [true, false, true], "bahas": "Pernyataan 1 dan 3 sesuai dengan konsep & IPK MULOK.A.2.a, sedangkan pernyataan 2 keliru karena topik ini langsung mendukung MULOK.A.2.a."}, {"type": "pgk", "tanya": "Evaluasilah kebenaran pernyataan terkait prinsip 'Lagu Anak Daerah & Tata Krama Lokal' berikut:", "pernyataan": ["Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "Pemahaman konsep dasar tidak diperlukan saat mengerjakan soal aplikasi.", "Capaian topik ini mendukung TP: Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah."], "kunci": [true, false, true], "bahas": "Pernyataan 1 (Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.) dan 3 benar. Pernyataan 2 salah karena konsep dasar justru fondasi utama soal aplikasi."}, {"type": "pgk", "tanya": "Periksa ketepatan informasi berikut pada mata pelajaran Muatan Lokal (MULOK.A.2.a):", "pernyataan": ["Topik 'Lagu Anak Daerah & Tata Krama Lokal' dipelajari pada Semester 2.", "Topik Lagu Anak Daerah & Tata Krama Lokal mendukung pencapaian MULOK.A.2.a.", "Siswa dinyatakan tuntas materi tanpa perlu memahami indikator kompetensi."], "kunci": [true, true, false], "bahas": "Pernyataan 1 dan 2 benar sesuai pemetaan semester 2. Pernyataan 3 salah karena ketuntasan diukur dari ketercapaian IPK."}, {"type": "mcma", "tanya": "Pilihlah DUA pernyataan yang BENAR mengenai konsep 'Lagu Anak Daerah & Tata Krama Lokal' (MULOK.A.2.a):", "opsi": ["Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman.", "Konsep ini tidak pernah digunakan dalam penilaian semester.", "Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "Pembahasan materi ini bertentangan dengan Tujuan Pembelajaran."], "kunci": [0, 2], "bahas": "Dua pernyataan yang tepat adalah poin kunci materi: (A) Lagu daerah mengajarkan kebersamaan dan keceriaan bersama teman. dan (C) Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.."}, {"type": "mcma", "tanya": "Manakah DUA kompetensi/tujuan yang sesuai dengan pembelajaran 'Lagu Anak Daerah & Tata Krama Lokal'?", "opsi": ["Menguasai indikator: Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai.", "Menghindari latihan soal berbasis konsep", "Mencapai tujuan: Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.", "Mengabaikan langkah penyelesaian yang sistematis"], "kunci": [0, 2], "bahas": "Pembelajaran Lagu Anak Daerah & Tata Krama Lokal diarahkan pada penguasaan IPK (Menyanyikan satu lagu daerah pendek dengan pelafalan yang sesuai.) dan TP (Menyanyikan lagu anak daerah dan mempraktikkan sikap santun daerah.)."}], "authentic_text": "<strong>Tembang Dolanan: Cublak-Cublak Suweng (Syekh Maulana Ishaq / Tradisi Jawa)</strong><br/><em>Cublak-cublak suweng, suwenge ting gelenter,<br/>mambu ketundhung gudel, pak empong lera-lere.</em>", "authentic_source": "Khazanah Tembang Dolanan Jawa (Dinas Kebudayaan / Kemendikdasmen)"}]};
+
+    let state = {
+      user: null,
+      semester: 1,
+      mapel: null,
+      tab: 'materi',
+      ipkDraft: {},
+      ipkChecked: {},
+      ipkMastery: {},
+      uasDraft: {},
+      uasChecked: {},
+      uasPackages: {},
+      uasScores: {},
+      sim: {
+        activeMode: null,
+        running: false,
+        submitted: false,
+        draft: {},
+        idx: 0,
+        secLeft: 2400,
+        timerId: null
+      }
+    };
+
+    function getGasUrl() {
+      return localStorage.getItem('portal_gas_url') || CONFIG.gasWebAppUrl || '';
+    }
+
+    function updateGsLabel() {
+      const has = !!getGasUrl();
+      const el = document.getElementById('gsStatusAuth');
+      if (el) el.textContent = has ? 'Google Sheets: Terhubung' : 'Google Sheets: Mode Lokal';
+    }
+
+    function openGsModal() {
+      document.getElementById('gsUrlInput').value = getGasUrl();
+      document.getElementById('gsModal').classList.remove('hidden');
+    }
+    function closeGsModal() {
+      document.getElementById('gsModal').classList.add('hidden');
+    }
+    function saveGsUrl() {
+      const u = document.getElementById('gsUrlInput').value.trim();
+      localStorage.setItem('portal_gas_url', u);
+      updateGsLabel();
+      closeGsModal();
+    }
+
+    async function syncToSheets(action, payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...payload })
+        });
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById('authErr').classList.add('hidden');
+      document.getElementById('btnModeReg').classList.toggle('active', mode === 'reg');
+      document.getElementById('btnModeLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('regForm').classList.toggle('hidden', mode !== 'reg');
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+    }
+
+    function syncTingkatOptions() {
+      const sel = document.getElementById('regTingkat');
+      let opts = '';
+      for (let i = 1; i <= 12; i++) {
+        opts += `<option value="${i}" ${i === CONFIG.defaultTingkat ? 'selected' : ''}>Kelas ${i}</option>`;
+      }
+      sel.innerHTML = opts;
+    }
+
+    function showAuthErr(msg) {
+      const el = document.getElementById('authErr');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function saveLocalProgress() {
+      if (!state.user) return;
+      const key = 'portal_prog_' + state.user.email.toLowerCase();
+      localStorage.setItem(key, JSON.stringify({
+        ipkChecked: state.ipkChecked,
+        ipkDraft: state.ipkDraft,
+        ipkMastery: state.ipkMastery,
+        uasScores: state.uasScores
+      }));
+    }
+
+    function loadLocalProgress(email) {
+      const raw = localStorage.getItem('portal_prog_' + email.toLowerCase());
+      if (raw) {
+        const p = JSON.parse(raw);
+        state.ipkChecked = p.ipkChecked || {};
+        state.ipkDraft = p.ipkDraft || {};
+        state.ipkMastery = p.ipkMastery || {};
+        state.uasScores = p.uasScores || {};
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const jenjang = document.getElementById('regJenjang').value;
+      const tingkat = document.getElementById('regTingkat').value;
+      const email = document.getElementById('regEmail').value.trim();
+      const nama = document.getElementById('regNama').value.trim();
+      const tglLahir = document.getElementById('regTgl').value;
+      const password = document.getElementById('regPass').value;
+
+      if (password.length < 8 || password.length > 12) {
+        return showAuthErr('Password harus terdiri dari 8 sampai 12 karakter.');
+      }
+      const user = { jenjang, tingkat, email, nama, tglLahir, password };
+      const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+      users[email.toLowerCase()] = user;
+      localStorage.setItem('portal_users', JSON.stringify(users));
+      localStorage.setItem('portal_active_user', JSON.stringify(user));
+
+      await syncToSheets('register', { user });
+      enterApp(user);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('logEmail').value.trim();
+      const password = document.getElementById('logPass').value;
+      if (password.length < 8 || password.length > 12) {
+        return showAuthErr('Password harus 8 sampai 12 karakter.');
+      }
+      const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+      let user = users[email.toLowerCase()];
+      if (user && user.password === password) {
+        localStorage.setItem('portal_active_user', JSON.stringify(user));
+        enterApp(user);
+        return;
+      }
+      const remote = await syncToSheets('login', { user: { email, password } });
+      if (remote && remote.status === 'ok' && remote.user) {
+        localStorage.setItem('portal_active_user', JSON.stringify(remote.user));
+        enterApp(remote.user);
+        return;
+      }
+      showAuthErr('Email atau password tidak ditemukan/sesuai.');
+    }
+
+    function enterApp(user) {
+      state.user = user;
+      loadLocalProgress(user.email);
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+      document.getElementById('userBanner').textContent =
+        `${user.nama} (${user.email}) • ${user.jenjang} Kelas ${user.tingkat} • Berbasis IPK Kurikulum Merdeka 2025`;
+      render();
+    }
+
+    function logout() {
+      localStorage.removeItem('portal_active_user');
+      location.reload();
+    }
+
+    function getMapelList() {
+      const set = new Set();
+      DATA.items.filter(x => x.sem === state.semester).forEach(x => set.add(x.mapel));
+      return Array.from(set);
+    }
+
+    function ensureMapel() {
+      const list = getMapelList();
+      if (!state.mapel || !list.includes(state.mapel)) state.mapel = list[0] || null;
+    }
+
+    function setSemester(sem) {
+      state.semester = sem;
+      document.querySelectorAll('.sem-btn').forEach((b, i) => b.classList.toggle('active', i + 1 === sem));
+      resetSim();
+      ensureMapel();
+      render();
+    }
+
+    function setMapel(m) {
+      state.mapel = m;
+      render();
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      const order = ['materi', 'latihan_uas', 'sim1', 'sim2', 'rapor'];
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        if (i < order.length) b.classList.toggle('active', order[i] === t);
+      });
+      renderContent();
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (ans === undefined || ans === null) return false;
+      if (q.type === 'pg') return ans === q.benar;
+      if (q.type === 'pgk') {
+        if (!Array.isArray(ans) || ans.length !== q.kunci.length) return false;
+        return q.kunci.every((k, idx) => ans[idx] === k);
+      }
+      if (q.type === 'mcma') {
+        if (!Array.isArray(ans) || ans.length !== q.kunci.length) return false;
+        const a = [...ans].sort((x, y) => x - y);
+        const b = [...q.kunci].sort((x, y) => x - y);
+        return a.every((v, idx) => v === b[idx]);
+      }
+      return false;
+    }
+
+    function setDraft(store, qId, q, val, subIdx) {
+      if (q.type === 'pg') {
+        store[qId] = val;
+      } else if (q.type === 'pgk') {
+        const arr = Array.isArray(store[qId]) ? [...store[qId]] : new Array(q.pernyataan.length).fill(null);
+        arr[subIdx] = val;
+        store[qId] = arr;
+      } else if (q.type === 'mcma') {
+        const arr = Array.isArray(store[qId]) ? [...store[qId]] : [];
+        const pos = arr.indexOf(val);
+        if (pos >= 0) arr.splice(pos, 1);
+        else arr.push(val);
+        store[qId] = arr;
+      }
+    }
+
+    function renderQuestionBody(q, qId, draftStore, checkedStore, onCheckFnName, onDraftFnName, disabledAll) {
+      const draft = draftStore[qId];
+      const isChecked = checkedStore ? !!checkedStore[qId] : false;
+      const disabled = disabledAll || isChecked;
+      const typeLabel = q.type === 'pg' ? 'Pilihan Ganda' : (q.type === 'pgk' ? 'Pilihan Ganda Kompleks (Benar/Salah)' : 'MCMA (Pilih Lebih Dari Satu)');
+
+      let inner = `<div class="ipk-header"><span class="pill">${typeLabel}</span>`;
+      if (q.mapel) inner += `<span class="pill accent">${q.mapel}</span><span class="pill warn">${q.kode_ipk}</span>`;
+      inner += `</div><div class="q-title">${q.tanya}</div>`;
+      if (q.svg) inner += `<div class="illus-box" style="margin-bottom:10px;">${q.svg}</div>`;
+
+      if (q.type === 'pg') {
+        inner += `<div class="options">` + q.opsi.map((o, oi) => {
+          let cls = 'opt-row';
+          if (isChecked) {
+            if (oi === q.benar) cls += ' correct';
+            else if (draft === oi) cls += ' wrong';
+          }
+          return `<label class="${cls}">
+            <input type="radio" name="${qId}" ${draft === oi ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', ${oi})" />
+            <span>${String.fromCharCode(65 + oi)}. ${o}</span>
+          </label>`;
+        }).join('') + `</div>`;
+      } else if (q.type === 'pgk') {
+        inner += `<table class="pgk-table"><thead><tr><th>Pernyataan</th><th class="center">Benar</th><th class="center">Salah</th></tr></thead><tbody>` +
+          q.pernyataan.map((p, si) => {
+            const cur = Array.isArray(draft) ? draft[si] : null;
+            return `<tr>
+              <td>${p}</td>
+              <td class="center"><input type="radio" name="${qId}_${si}" ${cur === true ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', true, ${si})" /></td>
+              <td class="center"><input type="radio" name="${qId}_${si}" ${cur === false ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', false, ${si})" /></td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+      } else if (q.type === 'mcma') {
+        const arr = Array.isArray(draft) ? draft : [];
+        inner += `<div class="options">` + q.opsi.map((o, oi) => {
+          let cls = 'opt-row';
+          if (isChecked) {
+            if (q.kunci.includes(oi)) cls += ' correct';
+            else if (arr.includes(oi)) cls += ' wrong';
+          }
+          return `<label class="${cls}">
+            <input type="checkbox" ${arr.includes(oi) ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="${onDraftFnName}('${qId}', ${oi})" />
+            <span>${String.fromCharCode(65 + oi)}. ${o}</span>
+          </label>`;
+        }).join('') + `</div>`;
+      }
+
+      if (onCheckFnName && !isChecked) {
+        inner += `<div style="margin-top:10px;"><button class="btn-primary" onclick="${onCheckFnName}('${qId}')">Cek Jawaban</button></div>`;
+      }
+      if (isChecked) {
+        const ok = isQuestionCorrect(q, draft);
+        inner += `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.bahas}</div>`;
+      }
+      return inner;
+    }
+
+    function findIpkQuestion(qId) {
+      for (const item of DATA.items) {
+        for (let i = 0; i < item.soal.length; i++) {
+          if (`${item.kode_ipk}_${i}` === qId) return { item, q: item.soal[i] };
+        }
+      }
+      return null;
+    }
+
+    function onIpkDraft(qId, val, subIdx) {
+      const found = findIpkQuestion(qId);
+      if (!found) return;
+      setDraft(state.ipkDraft, qId, found.q, val, subIdx);
+      saveLocalProgress();
+    }
+
+    async function onIpkCheck(qId) {
+      const found = findIpkQuestion(qId);
+      if (!found) return;
+      state.ipkChecked[qId] = true;
+      const item = found.item;
+      let done = 0, correct = 0;
+      item.soal.forEach((q, i) => {
+        const id = `${item.kode_ipk}_${i}`;
+        if (state.ipkChecked[id]) {
+          done++;
+          if (isQuestionCorrect(q, state.ipkDraft[id])) correct++;
+        }
+      });
+      const pct = Math.round((correct / item.soal.length) * 100);
+      const status = done < item.soal.length ? `Proses (${done}/${item.soal.length})` : (pct >= 70 ? 'Dikuasai' : 'Perlu Pendalaman');
+      state.ipkMastery[item.kode_ipk] = { done, total: item.soal.length, correct, pct, status, mapel: item.mapel, sem: item.sem };
+      saveLocalProgress();
+      if (done === item.soal.length && state.user) {
+        await syncToSheets('save_ipk', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: item.sem,
+            mapel: item.mapel,
+            kode_ipk: item.kode_ipk,
+            skor: pct,
+            status
+          }
+        });
+      }
+      render();
+    }
+
+    function renderSidebar() {
+      ensureMapel();
+      const list = getMapelList();
+      document.getElementById('mapelList').innerHTML = list.map(m => {
+        const items = DATA.items.filter(x => x.sem === state.semester && x.mapel === m);
+        const mastered = items.filter(it => (state.ipkMastery[it.kode_ipk] || {}).status === 'Dikuasai').length;
+        return `<button class="mapel-btn ${m === state.mapel ? 'active' : ''}" onclick="setMapel('${m.replace(/'/g, "\\'")}')">
+          <span>${m}</span><span class="badge">${mastered}/${items.length}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderMateri() {
+      const items = DATA.items.filter(x => x.sem === state.semester && x.mapel === state.mapel);
+      if (!items.length) return '<div class="card">Belum ada data pada semester ini.</div>';
+      return items.map(item => {
+        const mInfo = state.ipkMastery[item.kode_ipk] || { done: 0, total: item.soal.length, pct: 0, status: 'Belum Mulai' };
+        const statusCls = mInfo.status === 'Dikuasai' ? 'ok' : (mInfo.status === 'Perlu Pendalaman' ? 'danger' : 'warn');
+        const soalHtml = item.soal.map((q, qi) => {
+          const qId = `${item.kode_ipk}_${qi}`;
+          return `<div class="q-card">${renderQuestionBody({ ...q }, qId, state.ipkDraft, state.ipkChecked, 'onIpkCheck', 'onIpkDraft', false)}</div>`;
+        }).join('');
+        return `<div class="card">
+          <div class="ipk-header">
+            <span class="pill">${item.kode_ipk}</span>
+            <span class="pill accent">${item.topik}</span>
+            <span class="pill ${statusCls}">Penguasaan: ${mInfo.status} (${mInfo.pct}%)</span>
+          </div>
+          <p style="margin:4px 0 6px;"><strong>IPK:</strong> ${item.ipk}</p>
+          <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;"><strong>TP:</strong> ${item.tp}</p>
+          <div class="materi-grid">
+            <div>
+              <div>${item.materi_html}</div>
+              ${item.authentic_text ? `<div class="authentic-box"><div>${item.authentic_text}</div><div class="authentic-src">Sumber Kredibel: ${item.authentic_source}</div></div>` : ''}
+              <div class="key-points"><strong>Poin Kunci:</strong><ul>${item.poin.map(p => `<li>${p}</li>`).join('')}</ul></div>
+            </div>
+            ${item.svg ? `<div class="illus-box">${item.svg}<div class="illus-caption">${item.illus_caption || 'Ilustrasi Konsep'}</div></div>` : ''}
+          </div>
+          <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);"/>
+          <h3 style="margin:0 0 12px;">Latihan Materi (5 PG, 3 PG Kompleks, 2 MCMA)</h3>
+          ${soalHtml}
+        </div>`;
+      }).join('');
+    }
+
+    function buildUasPackage(sem, modeOffset) {
+      const key = `${sem}_${modeOffset}`;
+      if (state.uasPackages[key]) return state.uasPackages[key];
+      const poolPg = [], poolPgk = [], poolMcma = [];
+      DATA.items.filter(x => x.sem === sem).forEach(item => {
+        item.soal.forEach((q, qi) => {
+          const wrapped = { ...q, mapel: item.mapel, kode_ipk: item.kode_ipk, id: `${key}_${item.kode_ipk}_${qi}` };
+          if (q.type === 'pg') poolPg.push(wrapped);
+          else if (q.type === 'pgk') poolPgk.push(wrapped);
+          else poolMcma.push(wrapped);
+        });
+      });
+      function pick(arr, need, offset) {
+        const out = [];
+        for (let i = 0; i < need; i++) {
+          const src = arr[(i + offset * 3) % arr.length];
+          out.push({ ...src, id: `${key}_${src.type}_${i}` });
+        }
+        return out;
+      }
+      const qta = CONFIG.uasQuota;
+      const pkg = [
+        ...pick(poolPg, qta.pg, modeOffset),
+        ...pick(poolPgk, qta.pgk, modeOffset),
+        ...pick(poolMcma, qta.mcma, modeOffset),
+      ];
+      state.uasPackages[key] = pkg;
+      return pkg;
+    }
+
+    function onUasDraft(qId, val, subIdx) {
+      const pkg = buildUasPackage(state.semester, 0);
+      const q = pkg.find(x => x.id === qId);
+      if (!q) return;
+      setDraft(state.uasDraft, qId, q, val, subIdx);
+    }
+
+    async function onUasCheck(qId) {
+      state.uasChecked[qId] = true;
+      const pkg = buildUasPackage(state.semester, 0);
+      let done = 0, correct = 0;
+      pkg.forEach(q => {
+        if (state.uasChecked[q.id]) {
+          done++;
+          if (isQuestionCorrect(q, state.uasDraft[q.id])) correct++;
+        }
+      });
+      const score = Math.round((correct / pkg.length) * 100);
+      state.uasScores[`${state.semester}_Latihan UAS`] = { score, benar: correct, total: pkg.length };
+      saveLocalProgress();
+      if (done === pkg.length && state.user) {
+        await syncToSheets('save_uas', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: state.semester,
+            jenis_ujian: 'Latihan UAS',
+            skor: score,
+            benar: correct,
+            total: pkg.length
+          }
+        });
+      }
+      renderContent();
+    }
+
+    function renderLatihanUas() {
+      const pkg = buildUasPackage(state.semester, 0);
+      let done = 0, correct = 0;
+      pkg.forEach(q => {
+        if (state.uasChecked[q.id]) {
+          done++;
+          if (isQuestionCorrect(q, state.uasDraft[q.id])) correct++;
+        }
+      });
+      const qta = CONFIG.uasQuota;
+      let html = `<div class="card">
+        <div class="sim-bar">
+          <div>
+            <h2 style="margin:0;">Latihan UAS — Semester ${state.semester}</h2>
+            <span style="font-size:0.86rem; color:var(--muted);">Total ${pkg.length} soal (${qta.pg} PG, ${qta.pgk} PG Kompleks, ${qta.mcma} MCMA) • Penjelasan langsung muncul tiap soal dijawab.</span>
+          </div>
+          <div><strong>Terjawab: ${done}/${pkg.length} | Benar: ${correct}</strong></div>
+        </div>`;
+      pkg.forEach((q, idx) => {
+        html += `<div class="q-card">
+          <div style="font-weight:700; color:var(--muted); margin-bottom:6px;">Soal #${idx + 1}</div>
+          ${renderQuestionBody(q, q.id, state.uasDraft, state.uasChecked, 'onUasCheck', 'onUasDraft', false)}
+        </div>`;
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function resetSim() {
+      if (state.sim.timerId) clearInterval(state.sim.timerId);
+      state.sim = { activeMode: null, running: false, submitted: false, draft: {}, idx: 0, secLeft: 2400, timerId: null };
+    }
+
+    function startSim(modeNum) {
+      resetSim();
+      const pkg = buildUasPackage(state.semester, modeNum);
+      state.sim.activeMode = modeNum;
+      state.sim.running = true;
+      state.sim.secLeft = pkg.length * 90;
+      state.sim.timerId = setInterval(() => {
+        state.sim.secLeft--;
+        const tEl = document.getElementById('simTimer');
+        if (tEl) tEl.textContent = formatTime(state.sim.secLeft);
+        if (state.sim.secLeft <= 0) submitSim();
+      }, 1000);
+      renderContent();
+    }
+
+    function onSimDraft(qId, val, subIdx) {
+      const pkg = buildUasPackage(state.semester, state.sim.activeMode);
+      const q = pkg.find(x => x.id === qId);
+      if (!q) return;
+      setDraft(state.sim.draft, qId, q, val, subIdx);
+    }
+
+    async function submitSim() {
+      if (state.sim.timerId) clearInterval(state.sim.timerId);
+      state.sim.timerId = null;
+      state.sim.running = false;
+      state.sim.submitted = true;
+      const modeNum = state.sim.activeMode;
+      const pkg = buildUasPackage(state.semester, modeNum);
+      let benar = 0;
+      pkg.forEach(q => { if (isQuestionCorrect(q, state.sim.draft[q.id])) benar++; });
+      const score = Math.round((benar / pkg.length) * 100);
+      const label = `Simulasi UAS ${modeNum}`;
+      state.uasScores[`${state.semester}_${label}`] = { score, benar, total: pkg.length };
+      saveLocalProgress();
+      if (state.user) {
+        await syncToSheets('save_uas', {
+          data: {
+            email: state.user.email,
+            jenjang: state.user.jenjang,
+            tingkat: state.user.tingkat,
+            semester: state.semester,
+            jenis_ujian: label,
+            skor: score,
+            benar,
+            total: pkg.length
+          }
+        });
+      }
+      renderContent();
+    }
+
+    function renderSimulasi(modeNum) {
+      const pkg = buildUasPackage(state.semester, modeNum);
+      const qta = CONFIG.uasQuota;
+      if (state.sim.activeMode !== modeNum || (!state.sim.running && !state.sim.submitted)) {
+        return `<div class="card">
+          <h2 style="margin-top:0;">Simulasi UAS ${modeNum} — Semester ${state.semester}</h2>
+          <p>Ujian simulasi berbatas waktu. <strong>Penjelasan baru diberikan setelah semua soal dikerjakan dan dikumpulkan.</strong></p>
+          <ul>
+            <li>Jumlah soal: <strong>${pkg.length} butir</strong> (${qta.pg} PG, ${qta.pgk} PG Kompleks, ${qta.mcma} MCMA)</li>
+            <li>Waktu: <strong>${Math.round((pkg.length * 90) / 60)} menit</strong></li>
+          </ul>
+          <button class="btn-primary" onclick="startSim(${modeNum})">Mulai Simulasi UAS ${modeNum}</button>
+        </div>`;
+      }
+
+      if (state.sim.submitted) {
+        let benar = 0;
+        pkg.forEach(q => { if (isQuestionCorrect(q, state.sim.draft[q.id])) benar++; });
+        const score = Math.round((benar / pkg.length) * 100);
+        let html = `<div class="card">
+          <div class="sim-bar" style="background:linear-gradient(135deg,#eff6ff,#ecfdf5);">
+            <div><h2 style="margin:0;">Hasil Simulasi UAS ${modeNum} — Semester ${state.semester}</h2>
+            <div>Skor: <strong>${score} / 100</strong> (${benar} benar dari ${pkg.length} soal)</div></div>
+            <button class="btn-primary" onclick="startSim(${modeNum})">Ulangi Simulasi ${modeNum}</button>
+          </div>`;
+        pkg.forEach((q, idx) => {
+          const checkedObj = { [q.id]: true };
+          html += `<div class="q-card">
+            <div style="font-weight:700; color:var(--muted); margin-bottom:6px;">Soal #${idx + 1}</div>
+            ${renderQuestionBody(q, q.id, state.sim.draft, checkedObj, null, 'onSimDraft', true)}
+          </div>`;
+        });
+        html += `</div>`;
+        return html;
+      }
+
+      const q = pkg[state.sim.idx];
+      return `<div class="card">
+        <div class="sim-bar">
+          <div><strong>Simulasi UAS ${modeNum} • Soal ${state.sim.idx + 1} dari ${pkg.length}</strong></div>
+          <div class="timer" id="simTimer">${formatTime(state.sim.secLeft)}</div>
+        </div>
+        <div class="nav-grid">
+          ${pkg.map((item, i) => {
+            let cls = 'nav-dot';
+            if (i === state.sim.idx) cls += ' current';
+            else if (state.sim.draft[item.id] !== undefined) cls += ' answered';
+            return `<button class="${cls}" onclick="state.sim.idx=${i};renderContent()">${i + 1}</button>`;
+          }).join('')}
+        </div>
+        <div class="q-card">${renderQuestionBody(q, q.id, state.sim.draft, null, null, 'onSimDraft', false)}</div>
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+          <div>
+            <button class="tab-btn" ${state.sim.idx === 0 ? 'disabled' : ''} onclick="state.sim.idx--;renderContent()">Sebelumnya</button>
+            <button class="tab-btn" ${state.sim.idx === pkg.length - 1 ? 'disabled' : ''} onclick="state.sim.idx++;renderContent()">Berikutnya</button>
+          </div>
+          <button class="btn-accent" onclick="submitSim()">Selesai &amp; Lihat Pembahasan</button>
+        </div>
+      </div>`;
+    }
+
+    function renderRapor() {
+      const u = state.user;
+      const semItems = DATA.items.filter(x => x.sem === state.semester);
+      const uasKeys = [`${state.semester}_Latihan UAS`, `${state.semester}_Simulasi UAS 1`, `${state.semester}_Simulasi UAS 2`];
+      return `<div class="card">
+        <h2 style="margin-top:0;">Rapor &amp; Pencapaian IPK — Semester ${state.semester}</h2>
+        <p><strong>Siswa:</strong> ${u.nama} | <strong>Email:</strong> ${u.email} | <strong>Jenjang/Tingkat:</strong> ${u.jenjang} Kelas ${u.tingkat} | <strong>Tgl Lahir:</strong> ${u.tglLahir}</p>
+        <h3>Nilai UAS Semester ${state.semester}</h3>
+        <table class="rapor-table">
+          <thead><tr><th>Jenis Evaluasi</th><th>Skor</th><th>Benar / Total</th></tr></thead>
+          <tbody>
+            ${uasKeys.map(k => {
+              const r = state.uasScores[k];
+              return `<tr><td>${k.split('_')[1]}</td><td>${r ? r.score : '-'}</td><td>${r ? `${r.benar} / ${r.total}` : 'Belum dikerjakan'}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <h3 style="margin-top:18px;">Penguasaan Materi per IPK (Semester ${state.semester})</h3>
+        <table class="rapor-table">
+          <thead><tr><th>Mata Pelajaran</th><th>Kode IPK</th><th>Topik</th><th>Skor Latihan</th><th>Status</th></tr></thead>
+          <tbody>
+            ${semItems.map(it => {
+              const m = state.ipkMastery[it.kode_ipk] || { pct: 0, status: 'Belum Mulai' };
+              return `<tr><td>${it.mapel}</td><td>${it.kode_ipk}</td><td>${it.topik}</td><td>${m.pct}%</td><td>${m.status}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    function renderContent() {
+      const el = document.getElementById('contentArea');
+      if (state.tab === 'materi') el.innerHTML = renderMateri();
+      else if (state.tab === 'latihan_uas') el.innerHTML = renderLatihanUas();
+      else if (state.tab === 'sim1') el.innerHTML = renderSimulasi(1);
+      else if (state.tab === 'sim2') el.innerHTML = renderSimulasi(2);
+      else el.innerHTML = renderRapor();
+    }
+
+    function render() {
+      renderSidebar();
+      renderContent();
+    }
+
+    // Init
+    document.getElementById('regJenjang').value = CONFIG.defaultJenjang;
+    syncTingkatOptions();
+    updateGsLabel();
+    const savedActive = localStorage.getItem('portal_active_user');
+    if (savedActive) {
+      enterApp(JSON.parse(savedActive));
+    }
+  </script>
+</body>
+</html>
