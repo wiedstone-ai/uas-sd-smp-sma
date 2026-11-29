@@ -217,13 +217,13 @@
   </div>
 
   <script>
-    const GAS_B64 = "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5cUhjNUdGaHRiUXhNWFJCYkJTYnZ3OGhFRmFoNTFHSHNyS2xmc1o1TFFIczQ4YmhsaGlZNURGSUVUNExVSm1wN2cvZXhlYw==";
+    const GAS_B64 = "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3WEhFXzBwbC16NkxWVGtjd3N5X2dFRGZWb0NGUklzRlUzWVdseGNadjk4LUl5eXBlSW4wMF9yR3U4OGNyN1AxU3VRZy9leGVj";
     let activeUser = null;
     let dashData = { ipkList: [], uasList: [], leaderboard: [], myXp: 0, myRank: null, totalStudents: 0 };
 
     function getGasUrl() {
       const saved = localStorage.getItem('portal_gas_url');
-      if (saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA') && !saved.includes('AKfycbxQvx5YxJqdTQwJ8_3zkXhI4ZC_xxnrs7AEoUtC5x-LzC93dS-2Y8XuBa-U1l6PzXQpFQ')) return saved;
+      if (saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA') && !saved.includes('AKfycbxQvx5YxJqdTQwJ8_3zkXhI4ZC_xxnrs7AEoUtC5x-LzC93dS-2Y8XuBa-U1l6PzXQpFQ') && !saved.includes('AKfycbyqHc5GFhtbQxMXRBbBSbvw8hEFah51GHsrKlfsZ5LQHs48bhlhiY5DFIET4LUJmp7g')) return saved;
       return atob(GAS_B64);
     }
 

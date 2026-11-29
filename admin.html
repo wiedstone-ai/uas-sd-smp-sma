@@ -141,7 +141,7 @@
 
   <script>
     const ADMIN_KEY = "Pass-sementara09";
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyqHc5GFhtbQxMXRBbBSbvw8hEFah51GHsrKlfsZ5LQHs48bhlhiY5DFIET4LUJmp7g/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwXHE_0pl-z6LVTkcwsy_gEDfVoCFRIsFU3YWlxcZv98-IyypeIn00_rGu88cr7P1SuQg/exec";
 
     function unlockAdmin(e) {
       e.preventDefault();
@@ -165,7 +165,7 @@
       document.getElementById('adminAuth').classList.add('hidden');
       document.getElementById('adminPanel').classList.remove('hidden');
       const saved = localStorage.getItem('portal_gas_url');
-      const validSaved = saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA') && !saved.includes('AKfycbxQvx5YxJqdTQwJ8_3zkXhI4ZC_xxnrs7AEoUtC5x-LzC93dS-2Y8XuBa-U1l6PzXQpFQ');
+      const validSaved = saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA') && !saved.includes('AKfycbxQvx5YxJqdTQwJ8_3zkXhI4ZC_xxnrs7AEoUtC5x-LzC93dS-2Y8XuBa-U1l6PzXQpFQ') && !saved.includes('AKfycbyqHc5GFhtbQxMXRBbBSbvw8hEFah51GHsrKlfsZ5LQHs48bhlhiY5DFIET4LUJmp7g');
       document.getElementById('gasUrl').value = validSaved ? saved : DEFAULT_GAS_URL;
       if (!validSaved) localStorage.setItem('portal_gas_url', DEFAULT_GAS_URL);
       renderLocalUsers();
