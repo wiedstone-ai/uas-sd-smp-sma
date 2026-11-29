@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capaian IPK, XP &amp; Leaderboard Siswa</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --text: #162235;
+      --muted: #5a6a85;
+      --primary: #1d4ed8;
+      --border: #d8e1ee;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-inner h1 { margin: 0; font-size: 1.35rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .chip.xp { background: #f59e0b; color: #1e293b; border-color: #fbbf24; }
+    .chip.rank { background: #10b981; color: #fff; border-color: #34d399; }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 18px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 4px; color: var(--primary); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; font-size: 0.9rem; text-align: left; }
+    th { background: var(--surface-2); }
+    .me-row { background: #dbeafe; font-weight: 700; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; }
+    .form-group input, select { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.94rem; }
+    .err-msg { background: #fee2e2; color: #b91c1c; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <h2 style="margin:0 0 6px; color:#1e3a8a;">Capaian IPK, XP &amp; Leaderboard</h2>
+      <p style="margin:0 0 14px; font-size:0.88rem; color:var(--muted);">Silakan Sign In menggunakan Email &amp; Password yang telah didaftarkan.</p>
+      <div id="authErr" class="err-msg hidden"></div>
+      <form onsubmit="handleSignIn(event)">
+        <div class="form-group">
+          <label>Email (Username)</label>
+          <input type="email" id="logEmail" required />
+        </div>
+        <div class="form-group">
+          <label>Password (8–12 karakter)</label>
+          <input type="password" id="logPass" minlength="8" maxlength="12" required />
+        </div>
+        <button id="btnSignIn" type="submit" class="btn-primary" style="width:100%;">Sign In</button>
+      </form>
+      <div style="margin-top:12px; text-align:center; font-size:0.84rem;">
+        Belum punya akun? Silakan daftar melalui <a href="./index.html">Portal Kelas</a>.
+      </div>
+    </div>
+  </div>
+
+  <div id="dashScreen" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>Capaian IPK, XP &amp; Leaderboard Siswa</h1>
+          <div class="chips">
+            <span id="hdrName" class="chip">👤 Siswa</span>
+            <span id="hdrXp" class="chip xp">⚡ 0 XP</span>
+            <span id="hdrRank" class="chip rank">🏆 Peringkat -</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn-ghost" href="./index.html">Portal Utama</a>
+          <button class="btn-ghost" onclick="loadDashboard()">Segarkan Data</button>
+          <button class="btn-ghost" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total XP Point</div>
+          <div class="kpi-val" id="kpiXp">0 XP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Peringkat Saat Ini</div>
+          <div class="kpi-val" id="kpiRank">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">IPK Dikuasai (≥70%)</div>
+          <div class="kpi-val" id="kpiIpk">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Evaluasi UAS Selesai</div>
+          <div class="kpi-val" id="kpiUas">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0;">Leaderboard Peringkat Siswa</h2>
+          <select id="lbFilter" onchange="renderLeaderboard()">
+            <option value="all">Semua Jenjang &amp; Tingkat</option>
+            <option value="same">Jenjang &amp; Tingkat Saya</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Jenjang / Tingkat</th><th>IPK Dikuasai</th><th>Total XP</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Detail Capaian IPK Saya (Nilai Terakhir)</h2>
+        <table>
+          <thead><tr><th>Jenjang/Kls</th><th>Sem</th><th>Mata Pelajaran</th><th>Kode IPK</th><th>Keterangan IPK</th><th>Skor</th><th>Status</th><th>XP</th></tr></thead>
+          <tbody id="ipkBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Nilai Latihan UAS &amp; Simulasi UAS (Nilai Terakhir)</h2>
+        <table>
+          <thead><tr><th>Jenjang/Kls</th><th>Sem</th><th>Jenis Evaluasi</th><th>Skor</th><th>Benar / Total</th><th>XP</th></tr></thead>
+          <tbody id="uasBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_B64 = "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4UXZ4NVl4SnFkVFF3SjhfM3prWGhJNFpDX3h4bnJzN0FFb1V0QzV4LUx6QzkzZFMtMlk4WHVCYS1VMWw2UHpYUXBGUS9leGVj";
+    let activeUser = null;
+    let dashData = { ipkList: [], uasList: [], leaderboard: [], myXp: 0, myRank: null, totalStudents: 0 };
+
+    function getGasUrl() {
+      const saved = localStorage.getItem('portal_gas_url');
+      if (saved && !saved.includes('AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA')) return saved;
+      return atob(GAS_B64);
+    }
+
+    async function callGas(action, payload) {
+      const res = await fetch(getGasUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      return await res.json();
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('logEmail').value.trim();
+      const password = document.getElementById('logPass').value;
+      const btn = document.getElementById('btnSignIn');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      try {
+        const res = await callGas('login', { user: { email, password } });
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+        if (res.status === 'ok' && res.user) {
+          activeUser = res.user;
+          localStorage.setItem('portal_active_user', JSON.stringify(activeUser));
+          dashData = res;
+          openDash();
+          return;
+        }
+        const err = document.getElementById('authErr');
+        err.textContent = res.message || 'Email atau password salah.';
+        err.classList.remove('hidden');
+      } catch (ex) {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+        const err = document.getElementById('authErr');
+        err.textContent = 'Gagal terhubung ke server Google Sheet.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    async function loadDashboard() {
+      if (!activeUser) return;
+      try {
+        const res = await callGas('get_dashboard', { email: activeUser.email });
+        if (res.status === 'ok') {
+          dashData = res;
+          renderDash();
+        }
+      } catch (e) {}
+    }
+
+    function openDash() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('dashScreen').classList.remove('hidden');
+      renderDash();
+    }
+
+    function renderLeaderboard() {
+      const mode = document.getElementById('lbFilter').value;
+      let rows = dashData.leaderboard || [];
+      if (mode === 'same' && activeUser) {
+        rows = rows.filter(r => String(r.jenjang) === String(activeUser.jenjang) && String(r.tingkat) === String(activeUser.tingkat));
+      }
+      const body = document.getElementById('lbBody');
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="5">Belum ada data siswa terdaftar.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((r, i) => {
+        const isMe = activeUser && String(r.email).toLowerCase() === String(activeUser.email).toLowerCase();
+        const dispRank = mode === 'all' ? r.rank : (i + 1);
+        const medal = dispRank === 1 ? '🥇 ' : (dispRank === 2 ? '🥈 ' : (dispRank === 3 ? '🥉 ' : ''));
+        return `<tr class="${isMe ? 'me-row' : ''}">
+          <td>${medal}#${dispRank}</td>
+          <td>${r.nama} ${isMe ? '(Anda)' : ''}</td>
+          <td>${r.jenjang} Kelas ${r.tingkat}</td>
+          <td>${r.ipkDikuasai}</td>
+          <td>⚡ ${r.totalXp} XP</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderDash() {
+      const u = activeUser;
+      const myXp = dashData.myXp || 0;
+      const rankTxt = dashData.myRank ? `#${dashData.myRank} / ${dashData.totalStudents}` : '-';
+      document.getElementById('hdrName').textContent = `👤 ${u.nama} (${u.jenjang} Kls ${u.tingkat})`;
+      document.getElementById('hdrXp').textContent = `⚡ ${myXp} XP`;
+      document.getElementById('hdrRank').textContent = `🏆 Peringkat ${rankTxt}`;
+
+      document.getElementById('kpiXp').textContent = `${myXp} XP`;
+      document.getElementById('kpiRank').textContent = rankTxt;
+      const ipks = dashData.ipkList || [];
+      const uass = dashData.uasList || [];
+      document.getElementById('kpiIpk').textContent = ipks.filter(x => x.status === 'Dikuasai').length;
+      document.getElementById('kpiUas').textContent = uass.length;
+
+      renderLeaderboard();
+
+      document.getElementById('ipkBody').innerHTML = ipks.length
+        ? ipks.map(r => `<tr>
+            <td>${r.jenjang} Kls ${r.tingkat}</td>
+            <td>${r.semester}</td>
+            <td>${r.mapel}</td>
+            <td>${r.kode_ipk}</td>
+            <td>${r.keterangan_ipk || '-'}</td>
+            <td>${r.skor}%</td>
+            <td>${r.status}</td>
+            <td>⚡ ${r.xp} XP</td>
+          </tr>`).join('')
+        : '<tr><td colspan="8">Belum ada latihan IPK yang diselesaikan.</td></tr>';
+
+      document.getElementById('uasBody').innerHTML = uass.length
+        ? uass.map(r => `<tr>
+            <td>${r.jenjang} Kls ${r.tingkat}</td>
+            <td>${r.semester}</td>
+            <td>${r.jenis_ujian}</td>
+            <td>${r.skor}</td>
+            <td>${r.benar} / ${r.total}</td>
+            <td>⚡ ${r.xp} XP</td>
+          </tr>`).join('')
+        : '<tr><td colspan="6">Belum ada Latihan UAS atau Simulasi UAS yang diselesaikan.</td></tr>';
+    }
+
+    function logout() {
+      localStorage.removeItem('portal_active_user');
+      location.reload();
+    }
+
+    const saved = localStorage.getItem('portal_active_user');
+    if (saved) {
+      activeUser = JSON.parse(saved);
+      openDash();
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>
