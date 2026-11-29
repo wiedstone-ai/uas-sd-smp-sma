@@ -44,8 +44,13 @@ function doPost(e) {
       "Timestamp", "Email", "Password", "Nama Lengkap", "Tanggal Lahir", "Jenjang", "Tingkat"
     ]);
     const shIpk = getOrCreateSheet(ss, "Pencapaian_IPK", [
-      "Timestamp", "Email", "Jenjang", "Tingkat", "Semester", "Mata Pelajaran", "Kode IPK", "Skor (%)", "Status Penguasaan"
+      "Timestamp", "Email", "Jenjang", "Tingkat", "Semester", "Mata Pelajaran", "Kode IPK", "Keterangan IPK", "Skor (%)", "Status Penguasaan"
     ]);
+    // Pastikan kolom H adalah "Keterangan IPK" jika sheet sudah terlanjur dibuat dengan 9 kolom sebelumnya
+    if (shIpk.getRange(1, 8).getValue() !== "Keterangan IPK") {
+      shIpk.insertColumnAfter(7);
+      shIpk.getRange(1, 8).setValue("Keterangan IPK").setFontWeight("bold");
+    }
     const shUas = getOrCreateSheet(ss, "Nilai_UAS", [
       "Timestamp", "Email", "Jenjang", "Tingkat", "Semester", "Jenis Ujian", "Skor", "Benar", "Total Soal"
     ]);
@@ -90,7 +95,7 @@ function doPost(e) {
     if (action === "save_ipk") {
       const d = body.data || {};
       shIpk.appendRow([
-        now, d.email, d.jenjang, d.tingkat, d.semester, d.mapel, d.kode_ipk, d.skor, d.status
+        now, d.email, d.jenjang, d.tingkat, d.semester, d.mapel, d.kode_ipk, d.keterangan_ipk || "", d.skor, d.status
       ]);
       return jsonResponse({ status: "ok" });
     }
