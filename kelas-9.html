@@ -414,9 +414,8 @@
         <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Masuk ke Portal</button>
       </form>
 
-      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
-        <span id="gsStatusAuth" style="color:var(--muted);">Google Sheets: Mode Lokal</span>
-        <button type="button" class="tab-btn" style="padding:5px 10px; font-size:0.78rem;" onclick="openGsModal()">Atur Koneksi Google Sheets</button>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); text-align:center;">
+        Portal Belajar &amp; Evaluasi Berbasis IPK • Kurikulum Merdeka 2025
       </div>
     </div>
   </div>
@@ -434,7 +433,6 @@
             <button class="sem-btn active" onclick="setSemester(1)">Semester 1 (Ganjil)</button>
             <button class="sem-btn" onclick="setSemester(2)">Semester 2 (Genap)</button>
           </div>
-          <button class="btn-ghost" onclick="openGsModal()">Google Sheets</button>
           <button class="btn-ghost" onclick="logout()">Keluar</button>
         </div>
       </div>
@@ -456,28 +454,6 @@
         </div>
         <div id="contentArea"></div>
       </main>
-    </div>
-  </div>
-
-  <!-- GOOGLE SHEETS CONFIG MODAL -->
-  <div id="gsModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3 style="margin-top:0;">Koneksi Google Sheets</h3>
-      <p style="font-size:0.88rem; color:var(--muted);">
-        Data identitas, penguasaan IPK, nilai Latihan UAS, Simulasi UAS 1 &amp; 2 akan disinkronkan ke:
-        <br/><a href="https://docs.google.com/spreadsheets/d/1nNFPzRCanJPvd-2HGlSNBWAtWuy5yu5MePI1fdf-zUw/edit?usp=sharing" target="_blank">Buka Google Spreadsheet Target</a>
-      </p>
-      <div class="form-group">
-        <label>URL Web App Google Apps Script (dari Deploy &rarr; Web App)</label>
-        <input type="url" id="gsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <p style="font-size:0.8rem; color:var(--muted);">
-        Belum ada URL? Buka Spreadsheet &rarr; <strong>Extensions &rarr; Apps Script</strong> &rarr; tempel isi file <code>Code_Google_Apps_Script.gs</code> &rarr; <strong>Deploy &rarr; Web App (Anyone)</strong>. Tanpa URL, data tetap tersimpan otomatis di browser (localStorage).
-      </p>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button class="tab-btn" onclick="closeGsModal()">Tutup</button>
-        <button class="btn-primary" onclick="saveGsUrl()">Simpan URL</button>
-      </div>
     </div>
   </div>
 
@@ -515,26 +491,6 @@
 
     function getGasUrl() {
       return localStorage.getItem('portal_gas_url') || CONFIG.gasWebAppUrl || '';
-    }
-
-    function updateGsLabel() {
-      const has = !!getGasUrl();
-      const el = document.getElementById('gsStatusAuth');
-      if (el) el.textContent = has ? 'Google Sheets: Terhubung' : 'Google Sheets: Mode Lokal';
-    }
-
-    function openGsModal() {
-      document.getElementById('gsUrlInput').value = getGasUrl();
-      document.getElementById('gsModal').classList.remove('hidden');
-    }
-    function closeGsModal() {
-      document.getElementById('gsModal').classList.add('hidden');
-    }
-    function saveGsUrl() {
-      const u = document.getElementById('gsUrlInput').value.trim();
-      localStorage.setItem('portal_gas_url', u);
-      updateGsLabel();
-      closeGsModal();
     }
 
     async function syncToSheets(action, payload) {
@@ -1139,7 +1095,6 @@
     // Init
     document.getElementById('regJenjang').value = CONFIG.defaultJenjang;
     syncTingkatOptions();
-    updateGsLabel();
     const savedActive = localStorage.getItem('portal_active_user');
     if (savedActive) {
       enterApp(JSON.parse(savedActive));

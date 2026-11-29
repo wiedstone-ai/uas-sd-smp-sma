@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Pengaturan Google Sheets &amp; GAS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #f4f7fb;
+      color: #162235;
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+    .center-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d8e1ee;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+    .login-card { width: 100%; max-width: 420px; }
+    .container { max-width: 920px; margin: 28px auto; padding: 0 18px 48px; }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 0.86rem; font-weight: 700; }
+    .form-group input {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-accent {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .msg.err { background: #fee2e2; color: #b91c1c; }
+    .msg.ok { background: #dcfce7; color: #15803d; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #d8e1ee; padding: 8px 10px; font-size: 0.88rem; text-align: left; }
+    th { background: #eef3fa; }
+  </style>
+</head>
+<body>
+  <div id="adminAuth" class="center-wrap">
+    <div class="card login-card">
+      <h2 style="margin:0 0 6px; color:#1e3a8a;">Admin Portal UAS</h2>
+      <p style="margin:0 0 16px; font-size:0.88rem; color:#5a6a85;">Masukkan password admin untuk mengakses Google Sheet &amp; konfigurasi URL GAS.</p>
+      <div id="authErr" class="msg err hidden"></div>
+      <form onsubmit="unlockAdmin(event)">
+        <div class="form-group">
+          <label>Password Admin</label>
+          <input type="password" id="adminPass" placeholder="Masukkan password admin" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Buka Panel Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <header>
+      <h1>Panel Admin — Google Sheets &amp; URL GAS</h1>
+      <button class="btn-ghost" onclick="lockAdmin()">Keluar</button>
+    </header>
+    <div class="container">
+      <div class="card" style="margin-bottom:18px;">
+        <h2 style="margin-top:0;">1. Akses Google Spreadsheet Target</h2>
+        <p style="color:#5a6a85; font-size:0.92rem;">Spreadsheet ini menyimpan identitas siswa, pencapaian IPK, nilai Latihan UAS, Simulasi UAS 1, dan Simulasi UAS 2.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn-accent" href="https://docs.google.com/spreadsheets/d/1nNFPzRCanJPvd-2HGlSNBWAtWuy5yu5MePI1fdf-zUw/edit?usp=sharing" target="_blank">Buka Google Sheet</a>
+          <a class="btn-primary" style="text-decoration:none;" href="./Code_Google_Apps_Script.gs" target="_blank">Lihat Skrip Code_Google_Apps_Script.gs</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h2 style="margin-top:0;">2. Konfigurasi URL Web App Google Apps Script (GAS)</h2>
+        <div id="saveMsg" class="msg ok hidden"></div>
+        <div class="form-group">
+          <label>URL Web App GAS (dari Deploy &rarr; Web App)</label>
+          <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="saveGasUrl()">Simpan URL GAS</button>
+          <button class="btn-accent" onclick="testGasUrl()">Uji Koneksi GAS</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">3. Ringkasan Siswa Tersimpan Lokal (Browser Ini)</h2>
+        <div id="localUsersTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_KEY = "Pass-sementara09";
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const val = document.getElementById('adminPass').value;
+      if (val !== ADMIN_KEY) {
+        const err = document.getElementById('authErr');
+        err.textContent = "Password admin salah.";
+        err.classList.remove('hidden');
+        return;
+      }
+      sessionStorage.setItem('portal_admin_ok', '1');
+      showPanel();
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem('portal_admin_ok');
+      location.reload();
+    }
+
+    function showPanel() {
+      document.getElementById('adminAuth').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      document.getElementById('gasUrl').value = localStorage.getItem('portal_gas_url') || '';
+      renderLocalUsers();
+    }
+
+    function saveGasUrl() {
+      const u = document.getElementById('gasUrl').value.trim();
+      localStorage.setItem('portal_gas_url', u);
+      const msg = document.getElementById('saveMsg');
+      msg.className = 'msg ok';
+      msg.textContent = u ? 'URL GAS berhasil disimpan untuk portal di browser ini.' : 'URL GAS dikosongkan (mode lokal).';
+      msg.classList.remove('hidden');
+    }
+
+    async function testGasUrl() {
+      const u = document.getElementById('gasUrl').value.trim();
+      const msg = document.getElementById('saveMsg');
+      if (!u) {
+        msg.className = 'msg err';
+        msg.textContent = 'Masukkan URL GAS terlebih dahulu.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(u);
+        const data = await res.json();
+        msg.className = 'msg ok';
+        msg.textContent = 'Koneksi berhasil: ' + (data.message || JSON.stringify(data));
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Gagal menghubungi URL GAS: ' + err.message;
+      }
+      msg.classList.remove('hidden');
+    }
+
+    function renderLocalUsers() {
+      const users = JSON.parse(localStorage.getItem('portal_users') || '{}');
+      const list = Object.values(users);
+      const el = document.getElementById('localUsersTable');
+      if (!list.length) {
+        el.innerHTML = '<p style="color:#5a6a85;">Belum ada data siswa tersimpan di browser ini.</p>';
+        return;
+      }
+      el.innerHTML = `<table>
+        <thead><tr><th>Nama Lengkap</th><th>Email</th><th>Jenjang</th><th>Tingkat</th><th>Tgl Lahir</th></tr></thead>
+        <tbody>
+          ${list.map(u => `<tr><td>${u.nama}</td><td>${u.email}</td><td>${u.jenjang}</td><td>Kelas ${u.tingkat}</td><td>${u.tglLahir}</td></tr>`).join('')}
+        </tbody>
+      </table>`;
+    }
+
+    if (sessionStorage.getItem('portal_admin_ok') === '1') {
+      showPanel();
+    }
+  </script>
+</body>
+</html>
