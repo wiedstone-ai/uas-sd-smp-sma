@@ -141,6 +141,7 @@
 
   <script>
     const ADMIN_KEY = "Pass-sementara09";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz9lQaryuWajMZ5lvogKRPd2F7fgBjJkp52hWjrUt_q3hOSIvv-Jg6OT3Bwrd1Jph1IhA/exec";
 
     function unlockAdmin(e) {
       e.preventDefault();
@@ -163,7 +164,7 @@
     function showPanel() {
       document.getElementById('adminAuth').classList.add('hidden');
       document.getElementById('adminPanel').classList.remove('hidden');
-      document.getElementById('gasUrl').value = localStorage.getItem('portal_gas_url') || '';
+      document.getElementById('gasUrl').value = localStorage.getItem('portal_gas_url') || DEFAULT_GAS_URL;
       renderLocalUsers();
     }
 
